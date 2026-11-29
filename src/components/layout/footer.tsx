@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
-import { GithubIcon, LinkedinIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { GithubIcon, LinkedinIcon, WhatsAppIcon, FacebookIcon } from "@/components/ui/icons";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -48,6 +48,15 @@ export function Footer() {
                 Connect :
               </span>
               <div className="flex items-center gap-3">
+                <a
+                  href="https://www.facebook.com/profile.php?id=61595499987155"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] text-zinc-700 dark:text-zinc-300 flex items-center justify-center transition-all duration-200"
+                  aria-label="Facebook"
+                >
+                  <FacebookIcon className="w-4 h-4" />
+                </a>
                 <a
                   href="https://github.com/mehedi-web-dev"
                   target="_blank"

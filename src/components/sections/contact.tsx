@@ -3,7 +3,7 @@
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, CheckCircle2, MessageSquare, Mail } from "lucide-react";
-import { WhatsAppIcon } from "@/components/ui/icons";
+import { WhatsAppIcon, FacebookIcon } from "@/components/ui/icons";
 
 export function ContactSection() {
   const [formData, setFormData] = React.useState({
@@ -92,7 +92,7 @@ export function ContactSection() {
             Let&apos;s build something impactful together — whether it&apos;s your brand, your high-converting website, or your next big digital product.
           </p>
 
-          {/* Direct Quick Contact CTAs: WhatsApp & Email */}
+          {/* Direct Quick Contact CTAs: WhatsApp, Facebook & Email */}
           <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
             <a
               href="https://wa.me/8801318352581"
@@ -102,6 +102,15 @@ export function ContactSection() {
             >
               <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
               <span>WhatsApp: +880 1318-352581</span>
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61595499987155"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/5 dark:bg-white/[0.05] hover:bg-[#1877F2]/20 border border-black/10 dark:border-white/10 hover:border-[#1877F2]/40 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-all"
+            >
+              <FacebookIcon className="w-3.5 h-3.5 text-[#1877F2]" />
+              <span>Facebook</span>
             </a>
             <a
               href="mailto:mehedihasan958327@gmail.com"
