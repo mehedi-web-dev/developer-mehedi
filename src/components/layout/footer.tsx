@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -17,7 +17,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full bg-[#c6ff00] text-black pt-12 sm:pt-16 pb-10 sm:pb-12 px-4 sm:px-8 md:px-12 mt-16 sm:mt-20 relative z-20">
+    <footer className="w-full bg-[#00f0ff] text-black pt-12 sm:pt-16 pb-10 sm:pb-12 px-4 sm:px-8 md:px-12 mt-16 sm:mt-20 relative z-20">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 pb-10 border-b border-black/20">
           <div>
@@ -52,7 +52,7 @@ export function Footer() {
                   href="https://github.com/mehedi-web-dev"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-black/10 hover:bg-black hover:text-[#c6ff00] text-black flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-full bg-black/10 hover:bg-black hover:text-[#00f0ff] text-black flex items-center justify-center transition-colors"
                   aria-label="GitHub"
                 >
                   <GithubIcon className="w-4 h-4" />
@@ -61,7 +61,7 @@ export function Footer() {
                   href="https://www.linkedin.com/in/mehedi-hasan-dev81/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-black/10 hover:bg-black hover:text-[#c6ff00] text-black flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-full bg-black/10 hover:bg-black hover:text-[#00f0ff] text-black flex items-center justify-center transition-colors"
                   aria-label="LinkedIn"
                 >
                   <LinkedinIcon className="w-4 h-4" />
@@ -70,7 +70,7 @@ export function Footer() {
                   href="https://wa.me/8801318352581"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-black/10 hover:bg-black hover:text-[#c6ff00] text-black flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-full bg-black/10 hover:bg-black hover:text-[#00f0ff] text-black flex items-center justify-center transition-colors"
                   aria-label="WhatsApp"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
@@ -81,7 +81,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 text-xs font-medium text-black/70 text-center sm:text-left">
-          <p>© Copyright {currentYear}. All Rights Reserved by Mehedi Hasan</p>
+          <p>Â© Copyright {currentYear}. All Rights Reserved by Mehedi Hasan</p>
           <div className="flex items-center gap-4">
             <button
               type="button"
@@ -96,3 +96,4 @@ export function Footer() {
     </footer>
   );
 }
+

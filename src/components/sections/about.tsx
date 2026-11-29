@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -34,14 +34,14 @@ export function AboutSection({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* Left Column: Bio & Counters */}
         <div className="lg:col-span-7">
-          <span className="text-xs uppercase tracking-widest text-[#65a30d] dark:text-[#c6ff00] font-mono font-semibold block mb-2">
+          <span className="text-xs uppercase tracking-widest text-[#0284c7] dark:text-[#00f0ff] font-mono font-semibold block mb-2">
             About Me
           </span>
           <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight mb-5">
             Bridging Creative Vision with Engineering Precision
           </h2>
           <p className="text-zinc-700 dark:text-zinc-300 text-sm sm:text-base leading-relaxed mb-4">
-            Over the past 3+ years, I have specialized in WordPress and modern frontend web engineering—delivering more than 80 successful projects for international businesses, creative agencies, and founders.
+            Over the past 3+ years, I have specialized in WordPress and modern frontend web engineeringâ€”delivering more than 80 successful projects for international businesses, creative agencies, and founders.
           </p>
           <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed mb-8">
             Whether building bespoke Elementor Pro layouts, high-converting WooCommerce stores, or lightning-fast web applications with Next.js, React, and TypeScript, my goal is always the same: clean, scalable code and designs that convert.
@@ -50,7 +50,7 @@ export function AboutSection({
           {/* Animated Counters Grid */}
           <div className="grid grid-cols-3 gap-3 sm:gap-6 py-6 border-y border-black/10 dark:border-white/10 mb-8">
             <div>
-              <div className="text-3xl sm:text-5xl font-display font-extrabold text-[#65a30d] dark:text-[#c6ff00]">
+              <div className="text-3xl sm:text-5xl font-display font-extrabold text-[#0284c7] dark:text-[#00f0ff]">
                 <AnimatedCounter from={0} to={3} suffix="+" />
               </div>
               <p className="text-[11px] sm:text-xs md:text-sm text-zinc-500 dark:text-zinc-400 font-medium mt-1">
@@ -58,7 +58,7 @@ export function AboutSection({
               </p>
             </div>
             <div>
-              <div className="text-3xl sm:text-5xl font-display font-extrabold text-[#65a30d] dark:text-[#c6ff00]">
+              <div className="text-3xl sm:text-5xl font-display font-extrabold text-[#0284c7] dark:text-[#00f0ff]">
                 <AnimatedCounter from={0} to={80} suffix="+" />
               </div>
               <p className="text-[11px] sm:text-xs md:text-sm text-zinc-500 dark:text-zinc-400 font-medium mt-1">
@@ -66,7 +66,7 @@ export function AboutSection({
               </p>
             </div>
             <div>
-              <div className="text-3xl sm:text-5xl font-display font-extrabold text-[#65a30d] dark:text-[#c6ff00]">
+              <div className="text-3xl sm:text-5xl font-display font-extrabold text-[#0284c7] dark:text-[#00f0ff]">
                 <AnimatedCounter from={0} to={100} suffix="%" />
               </div>
               <p className="text-[11px] sm:text-xs md:text-sm text-zinc-500 dark:text-zinc-400 font-medium mt-1">
@@ -85,7 +85,7 @@ export function AboutSection({
                   window.history.replaceState(null, "", "/#contact");
                 }
               }}
-              className="px-6 py-3 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center gap-2"
+              className="px-6 py-3 rounded-full bg-[#00f0ff] hover:bg-[#38bdf8] text-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center gap-2"
             >
               <span>Let&apos;s Connect</span>
               <ChevronRight className="w-4 h-4" />
@@ -107,3 +107,4 @@ export function AboutSection({
     </section>
   );
 }
+

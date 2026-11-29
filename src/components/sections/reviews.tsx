@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { Star, ShieldCheck } from "lucide-react";
@@ -30,7 +30,7 @@ export function ReviewsSection() {
   return (
     <section id="reviews" className="py-20 px-4 sm:px-6 max-w-6xl mx-auto border-t border-black/10 dark:border-white/10">
       <div className="text-center max-w-2xl mx-auto mb-14">
-        <span className="text-xs uppercase tracking-widest text-[#65a30d] dark:text-[#c6ff00] font-mono font-semibold block mb-2">
+        <span className="text-xs uppercase tracking-widest text-[#0284c7] dark:text-[#00f0ff] font-mono font-semibold block mb-2">
           Testimonials
         </span>
         <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-zinc-900 dark:text-white tracking-tight mb-4">
@@ -47,7 +47,7 @@ export function ReviewsSection() {
           <div>
             <div className="flex items-center gap-1 text-[#0c0d0e] mb-3">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 fill-current text-[#65a30d] dark:text-[#0c0d0e]" />
+                <Star key={i} className="w-5 h-5 fill-current text-[#0284c7] dark:text-[#0c0d0e]" />
               ))}
             </div>
             <h3 className="text-2xl sm:text-3xl font-display font-extrabold tracking-tight text-black">
@@ -59,7 +59,7 @@ export function ReviewsSection() {
           </p>
         </div>
 
-        <div className="p-8 rounded-3xl bg-[#c6ff00] text-black shadow-xl flex flex-col justify-between">
+        <div className="p-8 rounded-3xl bg-[#00f0ff] text-black shadow-xl flex flex-col justify-between">
           <div>
             <div className="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center mb-3">
               <ShieldCheck className="w-6 h-6 stroke-[2.5]" />
@@ -82,7 +82,7 @@ export function ReviewsSection() {
             className="p-6 rounded-2xl bg-white dark:bg-[#141517] border border-black/10 dark:border-white/10 shadow-md flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center gap-1 text-[#65a30d] dark:text-[#c6ff00] mb-3">
+              <div className="flex items-center gap-1 text-[#0284c7] dark:text-[#00f0ff] mb-3">
                 {[...Array(5)].map((_, idx) => (
                   <Star key={idx} className="w-4 h-4 fill-current" />
                 ))}
@@ -101,3 +101,4 @@ export function ReviewsSection() {
     </section>
   );
 }
+

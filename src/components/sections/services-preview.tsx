@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { AccordionItem } from "@/components/ui/accordion-item";
@@ -54,7 +54,7 @@ export function ServicesPreviewSection() {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
         {/* Left Column */}
         <div className="md:col-span-5">
-          <span className="text-xs uppercase tracking-widest text-[#65a30d] dark:text-[#c6ff00] font-mono font-semibold block mb-2">
+          <span className="text-xs uppercase tracking-widest text-[#0284c7] dark:text-[#00f0ff] font-mono font-semibold block mb-2">
             Services &amp; Expertise
           </span>
           <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight mb-4">
@@ -83,3 +83,4 @@ export function ServicesPreviewSection() {
     </section>
   );
 }
+

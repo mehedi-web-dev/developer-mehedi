@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -119,7 +119,7 @@ export function Navbar() {
                     </span>
                     {/* 3D Rotated Hover Label in Lime Accent */}
                     <span
-                      className="h-6 flex items-center text-[#c6ff00] font-semibold tracking-normal whitespace-nowrap"
+                      className="h-6 flex items-center text-[#00f0ff] font-semibold tracking-normal whitespace-nowrap"
                       style={{
                         transform: "rotateX(90deg)",
                         transformOrigin: "50% 0% 0px",
@@ -155,7 +155,7 @@ export function Navbar() {
                 stiffness: 380,
                 damping: 28,
               }}
-              className="absolute rounded-full bg-[#c6ff00] pointer-events-none z-0"
+              className="absolute rounded-full bg-[#00f0ff] pointer-events-none z-0"
             />
             <span className="relative z-10 font-semibold text-black">
               Contact
@@ -188,8 +188,8 @@ export function Navbar() {
             className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-white/[0.04] border border-white/5 text-[11px] sm:text-xs font-medium text-zinc-300 truncate"
           >
             <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c6ff00] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#c6ff00]" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00f0ff] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00f0ff]" />
             </span>
             <span className="truncate">Available for projects</span>
           </Link>
@@ -198,10 +198,10 @@ export function Navbar() {
             type="button"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle Navigation Menu"
-            className="w-8 h-8 rounded-full bg-[#c6ff00] text-black flex flex-col items-center justify-center gap-1 cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full bg-[#00f0ff] text-black flex flex-col items-center justify-center gap-1 cursor-pointer shrink-0"
           >
             {isOpen ? (
-              <span className="font-bold text-sm leading-none">✕</span>
+              <span className="font-bold text-sm leading-none">âœ•</span>
             ) : (
               <div className="flex flex-col gap-1 items-center justify-center">
                 <span className="block w-3.5 h-[2px] bg-black rounded-full" />
@@ -227,7 +227,7 @@ export function Navbar() {
                     key={item.label}
                     href={item.href}
                     onClick={(e) => handleLinkClick(e, item.href)}
-                    className="flex items-center justify-between w-full px-3 py-2 rounded-2xl text-left text-sm font-medium text-zinc-200 hover:text-black hover:bg-[#c6ff00] transition-all"
+                    className="flex items-center justify-between w-full px-3 py-2 rounded-2xl text-left text-sm font-medium text-zinc-200 hover:text-black hover:bg-[#00f0ff] transition-all"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight className="w-4 h-4 opacity-40" />
@@ -248,3 +248,4 @@ export function Navbar() {
     </header>
   );
 }
+

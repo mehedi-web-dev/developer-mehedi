@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { useTheme } from "next-themes";
@@ -46,7 +46,7 @@ export function FramerThemeToggle() {
             layout
             transition={{ type: "spring", stiffness: 500, damping: 30 }}
             className={`w-3.5 h-3.5 rounded-full shadow-sm ${
-              isDark ? "bg-[#c6ff00] ml-auto" : "bg-black mr-auto"
+              isDark ? "bg-[#00f0ff] ml-auto" : "bg-black mr-auto"
             }`}
           />
         </div>
@@ -54,10 +54,11 @@ export function FramerThemeToggle() {
         {/* Moon Icon */}
         <Moon
           className={`w-3.5 h-3.5 transition-colors ${
-            isDark ? "text-[#c6ff00] fill-[#c6ff00]" : "text-zinc-400"
+            isDark ? "text-[#00f0ff] fill-[#00f0ff]" : "text-zinc-400"
           }`}
         />
       </motion.button>
     </div>
   );
 }
+

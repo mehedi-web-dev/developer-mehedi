@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import type { SiteSettings } from "@/types";
@@ -45,8 +45,8 @@ export function HeroSection({
                   alt="Mehedi Hasan"
                   className="w-full h-full object-cover object-top"
                 />
-                <div className="absolute -bottom-2 -left-2 w-14 h-14 rounded-full bg-[#c6ff00] text-black flex items-center justify-center text-2xl shadow-xl border-2 border-white dark:border-[#0c0d0e]">
-                  👋
+                <div className="absolute -bottom-2 -left-2 w-14 h-14 rounded-full bg-[#00f0ff] text-black flex items-center justify-center text-2xl shadow-xl border-2 border-white dark:border-[#0c0d0e]">
+                  ðŸ‘‹
                 </div>
               </div>
             </>
@@ -57,8 +57,8 @@ export function HeroSection({
                 alt="Mehedi Hasan"
                 className="w-full h-full object-cover object-top"
               />
-              <div className="absolute -bottom-2 -left-2 w-14 h-14 rounded-full bg-[#c6ff00] text-black flex items-center justify-center text-2xl shadow-xl border-2 border-white dark:border-[#0c0d0e]">
-                👋
+              <div className="absolute -bottom-2 -left-2 w-14 h-14 rounded-full bg-[#00f0ff] text-black flex items-center justify-center text-2xl shadow-xl border-2 border-white dark:border-[#0c0d0e]">
+                ðŸ‘‹
               </div>
             </div>
           )}
@@ -77,3 +77,4 @@ export function HeroSection({
     </section>
   );
 }
+

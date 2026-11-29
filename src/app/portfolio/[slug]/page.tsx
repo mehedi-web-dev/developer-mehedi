@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -82,14 +82,14 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
     : "Recent Delivery";
 
   return (
-    <main className="min-h-screen pt-28 pb-20 px-4 sm:px-6 max-w-6xl mx-auto selection:bg-[#c6ff00] selection:text-black">
+    <main className="min-h-screen pt-28 pb-20 px-4 sm:px-6 max-w-6xl mx-auto selection:bg-[#00f0ff] selection:text-black">
       {/* Back to Projects Navigation */}
       <div className="mb-8">
         <Link
           href="/#portfolio-preview"
           className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors group"
         >
-          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-[#c6ff00]" />
+          <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-[#00f0ff]" />
           <span>Back to Projects</span>
         </Link>
       </div>
@@ -97,7 +97,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
       {/* Case Study Header Lockup */}
       <header className="mb-12">
         <div className="flex flex-wrap items-center gap-3 mb-4">
-          <span className="px-3.5 py-1 rounded-full bg-[#c6ff00]/20 dark:bg-[#c6ff00]/10 border border-[#c6ff00]/40 dark:border-[#c6ff00]/30 text-xs font-mono font-semibold text-[#65a30d] dark:text-[#c6ff00]">
+          <span className="px-3.5 py-1 rounded-full bg-[#00f0ff]/20 dark:bg-[#00f0ff]/10 border border-[#00f0ff]/40 dark:border-[#00f0ff]/30 text-xs font-mono font-semibold text-[#0284c7] dark:text-[#00f0ff]">
             {project.category}
           </span>
           <span className="text-xs font-mono text-zinc-500">
@@ -120,7 +120,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-semibold text-xs uppercase tracking-wider transition-all shadow-lg shadow-[#c6ff00]/20"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#00f0ff] hover:bg-[#38bdf8] text-black font-semibold text-xs uppercase tracking-wider transition-all shadow-lg shadow-[#00f0ff]/20"
             >
               <span>Visit Live Website</span>
               <ExternalLink className="w-4 h-4 stroke-[2.5]" />
@@ -178,7 +178,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                       key={idx}
                       className="text-2xl sm:text-3xl font-display font-extrabold text-zinc-900 dark:text-white tracking-tight pt-4 border-t border-black/10 dark:border-white/10 flex items-center gap-3"
                     >
-                      <span className="w-2 h-2 rounded-full bg-[#c6ff00]" />
+                      <span className="w-2 h-2 rounded-full bg-[#00f0ff]" />
                       <span>{trimmed.replace("### ", "")}</span>
                     </h2>
                   );
@@ -189,7 +189,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                     <ul key={idx} className="space-y-3 pl-2">
                       {items.map((it, i) => (
                         <li key={i} className="flex items-start gap-3 text-sm sm:text-base text-zinc-700 dark:text-zinc-300">
-                          <CheckCircle2 className="w-5 h-5 text-[#65a30d] dark:text-[#c6ff00] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-5 h-5 text-[#0284c7] dark:text-[#00f0ff] shrink-0 mt-0.5" />
                           <span>{it.replace(/^- \*\*(.*?)\*\*:?/, "$1 —").replace(/^- /, "")}</span>
                         </li>
                       ))}
@@ -246,7 +246,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                 Completion Date
               </span>
               <p className="text-sm font-semibold text-zinc-900 dark:text-white flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#65a30d] dark:text-[#c6ff00]" />
+                <Calendar className="w-4 h-4 text-[#0284c7] dark:text-[#00f0ff]" />
                 <span>{formattedDate}</span>
               </p>
             </div>
@@ -273,7 +273,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-semibold text-xs uppercase tracking-wider transition-all"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-full bg-[#00f0ff] hover:bg-[#38bdf8] text-black font-semibold text-xs uppercase tracking-wider transition-all"
                 >
                   <span>Launch Live Site</span>
                   <ExternalLink className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -284,7 +284,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
 
           {/* Quick Contact Card */}
           <div className="rounded-3xl border border-black/10 dark:border-white/10 bg-gradient-to-br from-zinc-100 to-white dark:from-[#161719] dark:to-[#0f1012] p-6 sm:p-8 text-center space-y-4 shadow-xl">
-            <span className="w-10 h-10 rounded-full bg-[#c6ff00]/20 text-[#65a30d] dark:text-[#c6ff00] flex items-center justify-center mx-auto text-lg font-bold">
+            <span className="w-10 h-10 rounded-full bg-[#00f0ff]/20 text-[#0284c7] dark:text-[#00f0ff] flex items-center justify-center mx-auto text-lg font-bold">
               ⚡
             </span>
             <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
@@ -308,7 +308,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
         <section className="mt-24 pt-16 border-t border-black/10 dark:border-white/10">
           <div className="flex items-center justify-between gap-4 mb-10">
             <div>
-              <span className="text-xs uppercase tracking-widest text-[#65a30d] dark:text-[#c6ff00] font-mono font-semibold block mb-1">
+              <span className="text-xs uppercase tracking-widest text-[#0284c7] dark:text-[#00f0ff] font-mono font-semibold block mb-1">
                 More Case Studies
               </span>
               <h2 className="text-2xl sm:text-4xl font-display font-extrabold text-zinc-900 dark:text-white">
@@ -320,7 +320,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
               className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors flex items-center gap-1.5"
             >
               <span>View All</span>
-              <ArrowRight className="w-4 h-4 text-[#65a30d] dark:text-[#c6ff00]" />
+              <ArrowRight className="w-4 h-4 text-[#0284c7] dark:text-[#00f0ff]" />
             </Link>
           </div>
 
@@ -329,7 +329,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
               <Link
                 key={rel._id}
                 href={`/portfolio/${rel.slug}`}
-                className="group block rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#141517] overflow-hidden hover:border-[#c6ff00]/60 transition-all shadow-xl"
+                className="group block rounded-3xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#141517] overflow-hidden hover:border-[#00f0ff]/60 transition-all shadow-xl"
               >
                 <div className="aspect-[16/10] overflow-hidden bg-zinc-900 relative">
                   <img
@@ -338,21 +338,21 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/10 text-[11px] font-mono text-[#c6ff00]">
+                    <span className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/10 text-[11px] font-mono text-[#00f0ff]">
                       {rel.category}
                     </span>
                   </div>
                 </div>
                 <div className="p-6 sm:p-8 flex items-center justify-between gap-4">
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-display font-extrabold text-zinc-900 dark:text-white group-hover:text-[#65a30d] dark:group-hover:text-[#c6ff00] transition-colors mb-2">
+                    <h3 className="text-xl sm:text-2xl font-display font-extrabold text-zinc-900 dark:text-white group-hover:text-[#0284c7] dark:group-hover:text-[#00f0ff] transition-colors mb-2">
                       {rel.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
                       {rel.shortDescription}
                     </p>
                   </div>
-                  <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-zinc-500 dark:text-zinc-400 group-hover:text-black group-hover:bg-[#c6ff00] transition-colors shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-zinc-500 dark:text-zinc-400 group-hover:text-black group-hover:bg-[#00f0ff] transition-colors shrink-0">
                     <ArrowRight className="w-4 h-4" />
                   </div>
                 </div>

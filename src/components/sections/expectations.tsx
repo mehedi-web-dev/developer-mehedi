@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { AccordionItem } from "@/components/ui/accordion-item";
@@ -59,7 +59,7 @@ export function ExpectationsSection({ hideDesktopSlot = false }: ExpectationsSec
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         {/* Left Column Content & Accordions */}
         <div className="lg:col-span-7">
-          <span className="text-xs uppercase tracking-widest text-[#65a30d] dark:text-[#c6ff00] font-mono font-semibold block mb-2">
+          <span className="text-xs uppercase tracking-widest text-[#0284c7] dark:text-[#00f0ff] font-mono font-semibold block mb-2">
             Web Development &amp; Design
           </span>
           <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight mb-4">
@@ -85,11 +85,11 @@ export function ExpectationsSection({ hideDesktopSlot = false }: ExpectationsSec
 
           <div className="pt-6 border-t border-black/10 dark:border-white/10 text-xs text-zinc-600 dark:text-zinc-400">
             <p className="font-semibold text-zinc-900 dark:text-white mb-1 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#c6ff00] inline-block" />
+              <span className="w-2 h-2 rounded-full bg-[#00f0ff] inline-block" />
               Guaranteed delivery within 7-10 days
             </p>
             <p className="pl-4">
-              No endless delays or vague timelines — just a disciplined, well-crafted development process from first sketch to live launch.
+              No endless delays or vague timelines â€” just a disciplined, well-crafted development process from first sketch to live launch.
             </p>
           </div>
         </div>
@@ -102,3 +102,4 @@ export function ExpectationsSection({ hideDesktopSlot = false }: ExpectationsSec
     </section>
   );
 }
+

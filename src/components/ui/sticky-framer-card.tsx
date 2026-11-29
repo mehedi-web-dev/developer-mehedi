@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
@@ -38,7 +38,7 @@ export function StickyFramerCard({
   const rotateZ = useTransform(smoothProgress, [0, 0.35, 0.75, 1], [0, 9.5, 5, 5]);
   const scale = useTransform(smoothProgress, [0, 0.35, 0.75, 1], [1, 0.91, 1, 1]);
 
-  // "Hi" badge toggle animation state (cycles between "Hi" and "👋")
+  // "Hi" badge toggle animation state (cycles between "Hi" and "ðŸ‘‹")
   const [badgeState, setBadgeState] = React.useState<"hi" | "wave">("hi");
 
   React.useEffect(() => {
@@ -82,7 +82,7 @@ export function StickyFramerCard({
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex items-end p-5">
               <div>
                 <p className="text-white font-bold text-sm">Mehedi Hasan</p>
-                <p className="text-[#c6ff00] text-xs font-mono">WordPress &amp; Frontend Dev</p>
+                <p className="text-[#00f0ff] text-xs font-mono">WordPress &amp; Frontend Dev</p>
               </div>
             </div>
           </div>
@@ -104,14 +104,14 @@ export function StickyFramerCard({
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex items-end p-5">
               <div>
                 <p className="text-white font-bold text-sm">Dev Workspace</p>
-                <p className="text-[#c6ff00] text-xs font-mono">High-Performance Engineering</p>
+                <p className="text-[#00f0ff] text-xs font-mono">High-Performance Engineering</p>
               </div>
             </div>
           </div>
 
           {/* ================= FLOATING 3D "HI" / WAVING BADGE ================= */}
           <div
-            className="absolute -bottom-3 -left-3 z-40 w-16 h-16 rounded-full bg-[#c6ff00] text-black shadow-xl border-2 border-white dark:border-[#0c0d0e] flex items-center justify-center overflow-hidden select-none"
+            className="absolute -bottom-3 -left-3 z-40 w-16 h-16 rounded-full bg-[#00f0ff] text-black shadow-xl border-2 border-white dark:border-[#0c0d0e] flex items-center justify-center overflow-hidden select-none"
             style={{
               transform: "translateZ(40px)",
             }}
@@ -142,7 +142,7 @@ export function StickyFramerCard({
                     transition={{ duration: 0.8, ease: "easeInOut" }}
                     className="inline-block origin-bottom-right"
                   >
-                    👋
+                    ðŸ‘‹
                   </motion.span>
                 </motion.div>
               )}
@@ -153,3 +153,4 @@ export function StickyFramerCard({
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 @import "@heroui/styles";
 
 @custom-variant dark (&:is(.dark, .dark *));
@@ -12,13 +12,13 @@
   --surface-subtle: #eaecef;
   --border: rgba(0, 0, 0, 0.09);
   --border-subtle: rgba(0, 0, 0, 0.05);
-  --primary: #a8e600;
-  --primary-hover: #96cc00;
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
   --primary-foreground: #000000;
   --secondary: #101114;
   --secondary-hover: #1e2024;
   --secondary-foreground: #ffffff;
-  --accent: #a8e600;
+  --accent: #0284c7;
   --accent-foreground: #000000;
   --muted: #64748b;
   --muted-foreground: #94a3b8;
@@ -35,7 +35,7 @@
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  --shadow-glow: 0 0 25px -3px rgba(168, 230, 0, 0.3);
+  --shadow-glow: 0 0 25px -3px rgba(2, 132, 199, 0.3);
 }
 
 .dark {
@@ -47,13 +47,13 @@
   --surface-subtle: #141415;
   --border: rgba(255, 255, 255, 0.08);
   --border-subtle: rgba(255, 255, 255, 0.04);
-  --primary: #c6ff00;
-  --primary-hover: #b3ea00;
+  --primary: #00f0ff;
+  --primary-hover: #38bdf8;
   --primary-foreground: #000000;
-  --secondary: #c6ff00;
-  --secondary-hover: #b3ea00;
+  --secondary: #00f0ff;
+  --secondary-hover: #38bdf8;
   --secondary-foreground: #000000;
-  --accent: #c6ff00;
+  --accent: #00f0ff;
   --accent-foreground: #000000;
   --muted: #b5b5b5;
   --muted-foreground: #8f8f8f;
@@ -70,7 +70,7 @@
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 25px -3px rgba(198, 255, 0, 0.3);
+  --shadow-glow: 0 0 25px -3px rgba(0, 240, 255, 0.35);
 }
 
 @theme {
@@ -94,7 +94,7 @@
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-card-border: var(--card-border);
-  --color-lime: #c6ff00;
+  --color-cyan: #00f0ff;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-oswald), var(--font-space-grotesk), var(--font-geist-sans), sans-serif;
@@ -243,7 +243,7 @@ body {
 
 /* Selection styles */
 ::selection {
-  background-color: rgba(139, 92, 246, 0.25);
+  background-color: rgba(0, 240, 255, 0.3);
   color: var(--foreground);
 }
 
@@ -304,5 +304,6 @@ body {
     cursor: auto !important;
   }
 }
+
 
 

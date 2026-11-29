@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -53,7 +53,7 @@ function StackingProjectCard({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: index * 0.08 }}
-        className="group relative w-full bg-white dark:bg-[#141517] rounded-[28px] sm:rounded-[36px] border border-black/10 dark:border-white/10 overflow-hidden shadow-2xl hover:border-[#c6ff00]/60 transition-all duration-300"
+        className="group relative w-full bg-white dark:bg-[#141517] rounded-[28px] sm:rounded-[36px] border border-black/10 dark:border-white/10 overflow-hidden shadow-2xl hover:border-[#00f0ff]/60 transition-all duration-300"
       >
         <Link href={`/portfolio/${project.slug}`} className="block">
           <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch overflow-hidden">
@@ -65,7 +65,7 @@ function StackingProjectCard({
                 className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
               />
               <div className="absolute top-5 left-5 z-10">
-                <span className="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/10 text-xs font-semibold text-[#c6ff00] font-mono">
+                <span className="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/10 text-xs font-semibold text-[#00f0ff] font-mono">
                   {project.badge}
                 </span>
               </div>
@@ -78,12 +78,12 @@ function StackingProjectCard({
                   <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                     Project 0{index + 1} of 0{total}
                   </span>
-                  <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-zinc-600 dark:text-zinc-400 group-hover:text-black group-hover:bg-[#c6ff00] transition-colors">
+                  <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-zinc-600 dark:text-zinc-400 group-hover:text-black group-hover:bg-[#00f0ff] transition-colors">
                     <ArrowUpRight className="w-5 h-5 stroke-[2.5]" />
                   </div>
                 </div>
 
-                <h3 className="text-2xl sm:text-4xl font-display font-extrabold text-zinc-900 dark:text-white mb-4 group-hover:text-[#65a30d] dark:group-hover:text-[#c6ff00] transition-colors leading-tight">
+                <h3 className="text-2xl sm:text-4xl font-display font-extrabold text-zinc-900 dark:text-white mb-4 group-hover:text-[#0284c7] dark:group-hover:text-[#00f0ff] transition-colors leading-tight">
                   {project.title}
                 </h3>
 
@@ -140,14 +140,14 @@ export function ProjectsPreviewSection({ initialProjects }: ProjectsPreviewSecti
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-16">
         <div className="max-w-2xl">
-          <span className="text-xs uppercase tracking-widest text-[#65a30d] dark:text-[#c6ff00] font-mono font-semibold block mb-2">
+          <span className="text-xs uppercase tracking-widest text-[#0284c7] dark:text-[#00f0ff] font-mono font-semibold block mb-2">
             Selected Works
           </span>
           <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-zinc-900 dark:text-white tracking-tight mb-4">
             Featured Projects ({displayProjects.length})
           </h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
-            These selected projects reflect my passion for combining strategy and creativity — delivering production-grade web applications, custom WordPress implementations, and e-commerce platforms.
+            These selected projects reflect my passion for combining strategy and creativity â€” delivering production-grade web applications, custom WordPress implementations, and e-commerce platforms.
           </p>
         </div>
         <Link
@@ -159,7 +159,7 @@ export function ProjectsPreviewSection({ initialProjects }: ProjectsPreviewSecti
               window.history.replaceState(null, "", "/#contact");
             }
           }}
-          className="px-7 py-3 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-semibold text-xs uppercase tracking-wider transition-all self-start sm:self-auto shadow-lg shadow-[#c6ff00]/20 whitespace-nowrap"
+          className="px-7 py-3 rounded-full bg-[#00f0ff] hover:bg-[#38bdf8] text-black font-semibold text-xs uppercase tracking-wider transition-all self-start sm:self-auto shadow-lg shadow-[#00f0ff]/20 whitespace-nowrap"
         >
           Start a Project
         </Link>
@@ -179,3 +179,4 @@ export function ProjectsPreviewSection({ initialProjects }: ProjectsPreviewSecti
     </section>
   );
 }
+

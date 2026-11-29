@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -29,18 +29,18 @@ export function AccordionItem({
         className="w-full flex items-center justify-between text-left focus:outline-none"
       >
         <div className="flex items-center gap-4 sm:gap-6 pr-4">
-          <span className="font-mono text-sm font-semibold text-[#65a30d] dark:text-[#c6ff00]">
+          <span className="font-mono text-sm font-semibold text-[#0284c7] dark:text-[#00f0ff]">
             {number}
           </span>
-          <h3 className="text-lg sm:text-xl font-semibold text-zinc-900 dark:text-white group-hover:text-[#65a30d] dark:group-hover:text-[#c6ff00] transition-colors">
+          <h3 className="text-lg sm:text-xl font-semibold text-zinc-900 dark:text-white group-hover:text-[#0284c7] dark:group-hover:text-[#00f0ff] transition-colors">
             {title}
           </h3>
         </div>
         <div
           className={`w-8 h-8 rounded-full border border-black/15 dark:border-white/15 flex items-center justify-center transition-transform duration-300 shrink-0 ${
             isOpen
-              ? "bg-[#c6ff00] text-black rotate-180"
-              : "text-zinc-500 dark:text-zinc-400 group-hover:border-[#65a30d] dark:group-hover:border-[#c6ff00] group-hover:text-zinc-900 dark:group-hover:text-white"
+              ? "bg-[#00f0ff] text-black rotate-180"
+              : "text-zinc-500 dark:text-zinc-400 group-hover:border-[#0284c7] dark:group-hover:border-[#00f0ff] group-hover:text-zinc-900 dark:group-hover:text-white"
           }`}
         >
           {isOpen ? (
@@ -66,7 +66,7 @@ export function AccordionItem({
                 <ul className="space-y-2.5 mt-2">
                   {items.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2.5 text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm">
-                      <span className="mt-0.5 w-4 h-4 rounded-full bg-[#c6ff00]/20 dark:bg-[#c6ff00]/10 flex items-center justify-center text-[#65a30d] dark:text-[#c6ff00] shrink-0">
+                      <span className="mt-0.5 w-4 h-4 rounded-full bg-[#00f0ff]/20 dark:bg-[#00f0ff]/10 flex items-center justify-center text-[#0284c7] dark:text-[#00f0ff] shrink-0">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
                       <span>{item}</span>
@@ -81,3 +81,4 @@ export function AccordionItem({
     </div>
   );
 }
+

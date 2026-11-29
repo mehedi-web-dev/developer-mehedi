@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from "framer-motion";
@@ -100,7 +100,7 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
 
             {/* FLOATING 3D "HI" / WAVING BADGE */}
             <div
-              className="absolute -bottom-4 -left-4 z-40 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#c6ff00] text-black shadow-2xl border-4 border-white dark:border-[#0c0d0e] flex items-center justify-center overflow-hidden select-none"
+              className="absolute -bottom-4 -left-4 z-40 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#00f0ff] text-black shadow-2xl border-4 border-white dark:border-[#0c0d0e] flex items-center justify-center overflow-hidden select-none"
               style={{
                 transform: "translateZ(45px)",
               }}
@@ -131,7 +131,7 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
                       transition={{ duration: 0.8, ease: "easeInOut" }}
                       className="inline-block origin-bottom-right"
                     >
-                      👋
+                      ðŸ‘‹
                     </motion.span>
                   </motion.div>
                 )}
@@ -153,3 +153,4 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
     </div>
   );
 }
+

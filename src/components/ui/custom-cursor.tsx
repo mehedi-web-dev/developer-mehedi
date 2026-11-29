@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 
@@ -206,15 +206,16 @@ export function CustomCursor() {
       {/* Outer trailing ring */}
       <div
         ref={ringRef}
-        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-black/40 dark:border-[#c6ff00]/50 bg-black/[0.04] dark:bg-[#c6ff00]/[0.05] pointer-events-none will-change-transform transition-[border-color,background-color] duration-150 [&.is-hovered]:border-black dark:[&.is-hovered]:border-[#c6ff00] [&.is-hovered]:bg-black/[0.1] dark:[&.is-hovered]:bg-[#c6ff00]/[0.15]"
+        className="fixed top-0 left-0 w-8 h-8 rounded-full border border-black/40 dark:border-[#00f0ff]/50 bg-black/[0.04] dark:bg-[#00f0ff]/[0.05] pointer-events-none will-change-transform transition-[border-color,background-color] duration-150 [&.is-hovered]:border-black dark:[&.is-hovered]:border-[#00f0ff] [&.is-hovered]:bg-black/[0.1] dark:[&.is-hovered]:bg-[#00f0ff]/[0.15]"
         style={{ opacity: 0 }}
       />
       {/* Small solid center dot */}
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-black dark:bg-[#c6ff00] pointer-events-none will-change-transform shadow-[0_0_6px_rgba(0,0,0,0.3)] dark:shadow-[0_0_8px_#c6ff00]"
+        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-black dark:bg-[#00f0ff] pointer-events-none will-change-transform shadow-[0_0_6px_rgba(0,0,0,0.3)] dark:shadow-[0_0_8px_#00f0ff]"
         style={{ opacity: 0 }}
       />
     </div>
   );
 }
+
