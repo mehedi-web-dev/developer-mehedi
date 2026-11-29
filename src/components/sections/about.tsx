@@ -9,12 +9,12 @@ import type { SiteSettings } from "@/types";
 
 export interface AboutSectionProps {
   siteSettings?: SiteSettings | null;
-  slotRef?: React.Ref<HTMLDivElement>;
+  hideDesktopSlot?: boolean;
 }
 
 export function AboutSection({
   siteSettings: initialSettings,
-  slotRef,
+  hideDesktopSlot = false,
 }: AboutSectionProps = {}) {
   const [settings, setSettings] = React.useState<SiteSettings | null>(initialSettings || null);
 
@@ -30,10 +30,10 @@ export function AboutSection({
     settings?.personalInfo?.profileImage?.trim() || "/mehedi-avatar.png";
 
   return (
-    <section id="about" className="py-20 sm:py-28 px-4 sm:px-6 max-w-6xl mx-auto border-t border-black/10 dark:border-white/10">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        {/* Left Column: Bio & Counters */}
-        <div className="lg:col-span-7">
+    <section id="about" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto border-t border-black/10 dark:border-white/10 min-h-screen flex items-center">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Left Column: Bio & Counters matching depalm 600px column */}
+        <div className="lg:col-span-7 max-w-[600px] w-full">
           <span className="text-xs uppercase tracking-widest text-[#0284c7] dark:text-[#00f0ff] font-mono font-semibold block mb-2">
             About Me
           </span>
@@ -99,16 +99,14 @@ export function AboutSection({
           </div>
         </div>
 
-        {/* Right Column: Slot reserved on Desktop for the 3D Sticky Flipping Card */}
+        {/* Right Column: Exact 340px width slot for the 3D Sticky Flipping Card */}
         <div className="lg:col-span-5 flex justify-center items-center">
-          {/* Desktop: Slot placeholder measured for pixel-perfect 3D card landing */}
-          <div
-            ref={slotRef}
-            className="hidden lg:block w-[300px] sm:w-[320px] xl:w-[340px] h-[400px] sm:h-[450px] xl:h-[480px] rounded-[28px]"
-          />
+          {hideDesktopSlot && (
+            <div className="hidden lg:block w-[340px] h-[476px] pointer-events-none" />
+          )}
 
-          {/* Mobile: In-flow Portrait Card with Waving Badge */}
-          <div className="lg:hidden relative w-full max-w-[300px] sm:max-w-[320px] h-[380px] sm:h-[420px] rounded-[28px] overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-2xl bg-[#16171a]">
+          {/* Mobile fallback: In-flow Portrait Card with Waving Badge */}
+          <div className="lg:hidden relative w-full max-w-[300px] sm:max-w-[320px] h-[380px] sm:h-[420px] rounded-[20px] overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-2xl bg-[#16171a] mt-8">
             <img
               src={portraitImage}
               alt="Mehedi Hasan"

@@ -13,38 +13,27 @@ export interface ScrollStoryWrapperProps {
 
 export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
-  const slotRef = React.useRef<HTMLDivElement>(null);
+  const [targetX, setTargetX] = React.useState<number>(340);
 
-  // Dynamically calculated horizontal offset to land pixel-perfectly in the right column slot
-  const [targetX, setTargetX] = React.useState<number>(315);
-
+  // Exact responsive calculation matching depalm.framer.ai
   React.useEffect(() => {
-    const calculateOffset = () => {
-      if (slotRef.current) {
-        const slotRect = slotRef.current.getBoundingClientRect();
-        const slotCenter = slotRect.left + slotRect.width / 2;
-        const windowCenter = window.innerWidth / 2;
-        const offset = slotCenter - windowCenter;
-        if (offset > 0) {
-          setTargetX(Math.round(offset));
-          return;
-        }
-      }
-
-      // Mathematical fallback for max-w-6xl container:
-      // Content width = min(innerWidth - 48, 1104). Grid has 12 cols, 40px gap.
-      // Right col (5 cols) center distance from container center = 7/24 * (width + 40).
+    const updateDimensions = () => {
       if (typeof window !== "undefined") {
-        const screenW = window.innerWidth;
-        const containerW = Math.min(screenW - 48, 1104);
-        const fallback = Math.round((7 / 24) * (containerW + 40));
-        setTargetX(fallback);
+        const w = window.innerWidth;
+        if (w >= 1280) {
+          setTargetX(340);
+        } else if (w >= 1024) {
+          // Keep card centered within the right column on smaller desktop screens
+          setTargetX(Math.round((w - 64) * 0.28));
+        } else {
+          setTargetX(0);
+        }
       }
     };
 
-    calculateOffset();
-    window.addEventListener("resize", calculateOffset);
-    return () => window.removeEventListener("resize", calculateOffset);
+    updateDimensions();
+    window.addEventListener("resize", updateDimensions);
+    return () => window.removeEventListener("resize", updateDimensions);
   }, []);
 
   const { scrollYProgress } = useScroll({
@@ -58,36 +47,56 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
     restDelta: 0.001,
   });
 
-  // X translation: center in Hero (0px), moves to right column slot (targetX) as Expectations enters
-  const x = useTransform(smoothProgress, [0, 0.08, 0.18, 1], [0, 0, targetX, targetX]);
+  // Framer depalm.framer.ai exact transform mappings:
+  // 1. X Translation: 0 (Hero center) -> targetX (Service/Expectations right) -> targetX (About right)
+  const x = useTransform(
+    smoothProgress,
+    [0, 0.12, 0.26, 0.50, 0.65, 0.85, 1],
+    [0, 0, targetX, targetX, targetX, targetX, targetX]
+  );
 
-  // 3D Flip:
-  // 0 -> 0.08: 0deg (flat Front face: Mehedi portrait at Hero center)
-  // 0.08 -> 0.18: flips 0 -> 180deg
-  // 0.18 -> 0.52: SOLID 180deg (flat Back face: Workspace photo throughout Expectations!)
-  // 0.52 -> 0.65: flips 180 -> 360deg
-  // 0.65 -> 1.0: SOLID 360deg (flat Front face: Mehedi portrait throughout About Me!)
+  // 2. 3D Flip (rotateY):
+  // Hero (0..0.12): 0deg (Front: portrait)
+  // Transition (0.12..0.26): flips 0deg -> 180deg
+  // Service (0.26..0.50): 180deg (Back: workspace photo flat)
+  // Transition (0.50..0.65): flips 180deg -> 340deg (-20deg Framer 3D tilt)
+  // About (0.65..0.85): 340deg (Front: portrait with 3D tilt)
   const rotateY = useTransform(
     smoothProgress,
-    [0, 0.08, 0.18, 0.52, 0.65, 1],
-    [0, 0, 180, 180, 360, 360]
+    [0, 0.12, 0.26, 0.50, 0.65, 0.85, 1],
+    [0, 0, 180, 180, 340, 340, 340]
   );
 
-  // Dynamic subtle 3D tilt during transitions
+  // 3. 2D Rotation (rotateZ):
+  // Hero: 0deg -> Service: 10deg -> About: 5deg (Framer exact)
   const rotateZ = useTransform(
     smoothProgress,
-    [0, 0.08, 0.14, 0.18, 0.52, 0.58, 0.65, 1],
-    [0, 0, 6, 0, 0, -5, 0, 0]
+    [0, 0.12, 0.26, 0.50, 0.65, 0.85, 1],
+    [0, 0, 10, 10, 5, 5, 5]
   );
 
-  // Scale: gentle depth tuck during flips
-  const scale = useTransform(
+  // 4. Scale:
+  // Hero: 1.0 -> Service: 0.9 -> About: 1.0 (Framer exact)
+  const baseScale = useTransform(
     smoothProgress,
-    [0, 0.08, 0.14, 0.18, 0.52, 0.58, 0.65, 1],
-    [1, 1, 0.94, 1, 1, 0.94, 1, 1]
+    [0, 0.12, 0.26, 0.50, 0.65, 0.85, 1],
+    [1, 1, 0.9, 0.9, 1, 1, 1]
   );
 
-  // "Hi" / waving hand badge toggle animation state
+  // 5. Badge Opacity & Scale:
+  // Visible in Hero, hidden during Back face in Service, returns in About
+  const badgeOpacity = useTransform(
+    smoothProgress,
+    [0, 0.12, 0.20, 0.55, 0.65, 1],
+    [1, 1, 0, 0, 1, 1]
+  );
+  const badgeScale = useTransform(
+    smoothProgress,
+    [0, 0.12, 0.20, 0.55, 0.65, 1],
+    [1, 1, 0.2, 0.2, 1, 1]
+  );
+
+  // "Hi" / waving hand badge toggle animation
   const [badgeState, setBadgeState] = React.useState<"hi" | "wave">("wave");
 
   React.useEffect(() => {
@@ -99,30 +108,29 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
 
   const portraitImage =
     siteSettings?.personalInfo?.profileImage?.trim() || "/mehedi-avatar.png";
-
   const workspaceImage = "/developer-desk.jpg";
 
   return (
     <div ref={containerRef} className="relative w-full">
-      {/* ================= DESKTOP STICKY 3D FLIPPING CARD ================= */}
+      {/* ================= FRAMER SIGNATURE STICKY 3D FLIPPING CARD ================= */}
       <div
         className="hidden lg:block absolute inset-0 pointer-events-none z-30"
-        style={{ perspective: "2200px" }}
+        style={{ perspective: "1200px" }}
       >
-        <div className="sticky top-28 xl:top-32 flex justify-center w-full">
+        <div className="sticky top-0 h-screen w-full flex items-center justify-center">
           <motion.div
             style={{
               x,
               rotateY,
-              rotateZ,
-              scale,
+              rotate: rotateZ,
+              scale: baseScale,
               transformStyle: "preserve-3d",
             }}
-            className="pointer-events-auto relative w-[300px] sm:w-[320px] xl:w-[340px] h-[400px] sm:h-[440px] xl:h-[476px] rounded-[28px] cursor-pointer shadow-2xl"
+            className="pointer-events-auto relative w-[340px] h-[476px] rounded-[20px] cursor-pointer shadow-2xl"
           >
             {/* FRONT FACE: Mehedi Hasan Portrait */}
             <div
-              className="absolute inset-0 w-full h-full rounded-[28px] overflow-hidden border-2 border-white/10 bg-[#16171a] shadow-2xl"
+              className="absolute inset-0 w-full h-full rounded-[20px] overflow-hidden border-2 border-white/10 bg-[#16171a] shadow-2xl"
               style={{
                 backfaceVisibility: "hidden",
                 WebkitBackfaceVisibility: "hidden",
@@ -134,12 +142,14 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
                 className="w-full h-full object-cover object-top"
               />
 
-              {/* Floating 3D "Hi" / Waving Badge */}
-              <div
-                className="absolute -bottom-2 -left-2 z-40 w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-[#00f0ff] text-black shadow-2xl border-4 border-white dark:border-[#0c0d0e] flex items-center justify-center overflow-hidden select-none"
+              {/* Floating "Hi" / Waving Hand Badge (translateZ 30px) */}
+              <motion.div
                 style={{
-                  transform: "translateZ(45px)",
+                  opacity: badgeOpacity,
+                  scale: badgeScale,
+                  transform: "translateZ(30px)",
                 }}
+                className="absolute -bottom-3 -left-3 z-40 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#00f0ff] text-black shadow-2xl border-4 border-white dark:border-[#0c0d0e] flex items-center justify-center overflow-hidden select-none"
               >
                 <AnimatePresence mode="wait">
                   {badgeState === "hi" ? (
@@ -149,7 +159,7 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
                       animate={{ y: 0, opacity: 1, scale: 1 }}
                       exit={{ y: -16, opacity: 0, scale: 0.8 }}
                       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                      className="w-full h-full flex items-center justify-center font-display font-black text-xl sm:text-2xl text-black tracking-tight"
+                      className="w-full h-full flex items-center justify-center font-display font-black text-2xl sm:text-3xl text-black tracking-tight"
                     >
                       Hi
                     </motion.div>
@@ -160,7 +170,7 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
                       animate={{ y: 0, opacity: 1, scale: 1 }}
                       exit={{ y: -16, opacity: 0, scale: 0.8 }}
                       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                      className="w-full h-full flex items-center justify-center text-2xl sm:text-3xl leading-none"
+                      className="w-full h-full flex items-center justify-center text-3xl sm:text-4xl leading-none"
                     >
                       <motion.span
                         animate={{ rotate: [0, 16, -10, 16, 0] }}
@@ -172,12 +182,12 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
+              </motion.div>
             </div>
 
             {/* BACK FACE: Developer Desk Workspace */}
             <div
-              className="absolute inset-0 w-full h-full rounded-[28px] overflow-hidden border-2 border-white/10 bg-[#16171a] shadow-2xl"
+              className="absolute inset-0 w-full h-full rounded-[20px] overflow-hidden border-2 border-white/10 bg-[#16171a] shadow-2xl"
               style={{
                 transform: "rotateY(180deg)",
                 backfaceVisibility: "hidden",
@@ -207,11 +217,11 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
       {/* 1. Hero Section */}
       <HeroSection siteSettings={siteSettings} hideDesktopCard={true} />
 
-      {/* 2. Expectations Section (measures right column slotRef) */}
-      <ExpectationsSection slotRef={slotRef} />
+      {/* 2. Expectations Section */}
+      <ExpectationsSection hideDesktopSlot={false} />
 
       {/* 3. About Section */}
-      <AboutSection siteSettings={siteSettings} />
+      <AboutSection siteSettings={siteSettings} hideDesktopSlot={true} />
     </div>
   );
 }

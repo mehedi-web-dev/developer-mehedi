@@ -18,9 +18,9 @@ export function HeroSection({
   return (
     <section
       id="hero"
-      className="relative w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-32 flex flex-col justify-center min-h-[85vh] overflow-x-hidden"
+      className="relative w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-0 lg:pb-0 flex flex-col justify-center min-h-screen overflow-x-hidden"
     >
-      {/* 3-Column Desktop Horizontal Lockup matching Reference */}
+      {/* 3-Column Desktop Horizontal Lockup matching Framer Reference */}
       <div className="w-full grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-4 lg:gap-6 xl:gap-8">
         {/* ================= LEFT COLUMN: MEHEDI HASAN + DIGITAL ================= */}
         <div className="flex flex-col items-center lg:items-end text-center lg:text-right select-none z-10 min-w-0">
@@ -32,33 +32,33 @@ export function HeroSection({
           </h1>
         </div>
 
-        {/* ================= CENTER COLUMN: PORTRAIT CARD ================= */}
+        {/* ================= CENTER COLUMN: PORTRAIT CARD SLOT (340px) ================= */}
         <div className="flex justify-center items-center relative z-20 my-4 lg:my-0 shrink-0">
           {hideDesktopCard ? (
             <>
               {/* Desktop: Slot reserved for the 3D Sticky Flipping Card */}
-              <div className="hidden lg:block w-[300px] sm:w-[320px] xl:w-[340px] h-[420px] sm:h-[450px] xl:h-[480px]" />
-              {/* Mobile: In-flow Portrait Card with Lime Waving Badge */}
-              <div className="lg:hidden relative w-[260px] xs:w-[280px] sm:w-[310px] h-[360px] xs:h-[400px] sm:h-[430px] rounded-[28px] overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-2xl bg-[#16171a]">
+              <div className="hidden lg:block w-[340px] h-[476px] pointer-events-none" />
+              {/* Mobile: In-flow Portrait Card with Cyan Waving Badge */}
+              <div className="lg:hidden relative w-[260px] xs:w-[280px] sm:w-[310px] h-[360px] xs:h-[400px] sm:h-[430px] rounded-[20px] overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-2xl bg-[#16171a]">
                 <img
                   src={profileImage}
                   alt="Mehedi Hasan"
                   className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute -bottom-2 -left-2 w-14 h-14 rounded-full bg-[#00f0ff] text-black flex items-center justify-center text-2xl shadow-xl border-2 border-white dark:border-[#0c0d0e]">
-                  ðŸ‘‹
+                  👋
                 </div>
               </div>
             </>
           ) : (
-            <div className="relative w-[280px] sm:w-[310px] xl:w-[340px] h-[380px] sm:h-[440px] xl:h-[480px] rounded-[28px] overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-2xl bg-[#16171a]">
+            <div className="relative w-[340px] h-[476px] rounded-[20px] overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-2xl bg-[#16171a]">
               <img
                 src={profileImage}
                 alt="Mehedi Hasan"
                 className="w-full h-full object-cover object-top"
               />
               <div className="absolute -bottom-2 -left-2 w-14 h-14 rounded-full bg-[#00f0ff] text-black flex items-center justify-center text-2xl shadow-xl border-2 border-white dark:border-[#0c0d0e]">
-                ðŸ‘‹
+                👋
               </div>
             </div>
           )}
@@ -77,4 +77,3 @@ export function HeroSection({
     </section>
   );
 }
-

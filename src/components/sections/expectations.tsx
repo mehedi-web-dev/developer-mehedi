@@ -4,10 +4,10 @@ import * as React from "react";
 import { AccordionItem } from "@/components/ui/accordion-item";
 
 export interface ExpectationsSectionProps {
-  slotRef?: React.Ref<HTMLDivElement>;
+  hideDesktopSlot?: boolean;
 }
 
-export function ExpectationsSection({ slotRef }: ExpectationsSectionProps = {}) {
+export function ExpectationsSection({ hideDesktopSlot = false }: ExpectationsSectionProps = {}) {
   const [openIndex, setOpenIndex] = React.useState<number>(-1);
 
   const expectations = [
@@ -55,10 +55,10 @@ export function ExpectationsSection({ slotRef }: ExpectationsSectionProps = {}) 
   ];
 
   return (
-    <section id="expectations" className="py-24 px-4 sm:px-6 max-w-6xl mx-auto border-t border-black/10 dark:border-white/10">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        {/* Left Column Content & Accordions */}
-        <div className="lg:col-span-7">
+    <section id="expectations" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto border-t border-black/10 dark:border-white/10 min-h-screen flex items-center">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        {/* Left Column Content & Accordions matching depalm 620px column */}
+        <div className="lg:col-span-7 max-w-[620px] w-full">
           <span className="text-xs uppercase tracking-widest text-[#0284c7] dark:text-[#00f0ff] font-mono font-semibold block mb-2">
             Web Development &amp; Design
           </span>
@@ -94,16 +94,14 @@ export function ExpectationsSection({ slotRef }: ExpectationsSectionProps = {}) 
           </div>
         </div>
 
-        {/* Right Column: Slot reserved on Desktop for the 3D Sticky Flipping Card */}
+        {/* Right Column: Exact 340px width slot for the 3D Sticky Flipping Card */}
         <div className="lg:col-span-5 flex justify-center items-center">
-          {/* Desktop: Slot placeholder measured for pixel-perfect 3D card landing */}
-          <div
-            ref={slotRef}
-            className="hidden lg:block w-[300px] sm:w-[320px] xl:w-[340px] h-[400px] sm:h-[440px] xl:h-[476px] rounded-[28px]"
-          />
+          {!hideDesktopSlot && (
+            <div className="hidden lg:block w-[340px] h-[476px] pointer-events-none" />
+          )}
 
-          {/* Mobile: In-flow Workspace Image Card */}
-          <div className="lg:hidden relative w-full max-w-[320px] sm:max-w-[340px] h-[380px] sm:h-[420px] rounded-[28px] overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-2xl bg-[#16171a]">
+          {/* Mobile fallback: In-flow Workspace Card */}
+          <div className="lg:hidden relative w-full max-w-[320px] sm:max-w-[340px] h-[380px] sm:h-[420px] rounded-[20px] overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-2xl bg-[#16171a] mt-8">
             <img
               src="/developer-desk.jpg"
               alt="Mehedi Hasan - Developer Workspace"
