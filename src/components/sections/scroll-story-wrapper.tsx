@@ -21,10 +21,15 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
       if (typeof window !== "undefined") {
         const w = window.innerWidth;
         if (w >= 1280) {
-          setTargetX(340);
+          // In max-w-[1200px] container, col-span-5 center is ~340px to the right of viewport center.
+          // Cap at (w / 2) - 170 - 28 to guarantee card never clips screen edge.
+          const maxAllowed = Math.max(0, w / 2 - 170 - 28);
+          setTargetX(Math.min(340, maxAllowed));
         } else if (w >= 1024) {
           // Keep card centered within the right column on smaller desktop screens
-          setTargetX(Math.round((w - 64) * 0.28));
+          const colOffset = Math.round((w - 64) * 0.27);
+          const maxAllowed = Math.max(0, w / 2 - 170 - 20);
+          setTargetX(Math.min(colOffset, maxAllowed));
         } else {
           setTargetX(0);
         }
@@ -42,8 +47,8 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 24,
+    stiffness: 95,
+    damping: 25,
     restDelta: 0.001,
   });
 
@@ -51,48 +56,48 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
   // 1. X Translation: 0 (Hero center) -> targetX (Service/Expectations right) -> targetX (About right)
   const x = useTransform(
     smoothProgress,
-    [0, 0.12, 0.26, 0.50, 0.65, 0.85, 1],
-    [0, 0, targetX, targetX, targetX, targetX, targetX]
+    [0, 0.18, 0.38, 0.68, 0.88, 1],
+    [0, 0, targetX, targetX, targetX, targetX]
   );
 
   // 2. 3D Flip (rotateY):
-  // Hero (0..0.12): 0deg (Front: portrait)
-  // Transition (0.12..0.26): flips 0deg -> 180deg
-  // Service (0.26..0.50): 180deg (Back: workspace photo flat)
-  // Transition (0.50..0.65): flips 180deg -> 340deg (-20deg Framer 3D tilt)
-  // About (0.65..0.85): 340deg (Front: portrait with 3D tilt)
+  // Hero (0..0.18): 0deg (Front: portrait)
+  // Transition (0.18..0.38): flips 0deg -> 180deg
+  // Expectations (0.38..0.68): 180deg (Back: workspace photo flat & completely visible)
+  // Transition (0.68..0.88): flips 180deg -> 340deg (-20deg Framer 3D tilt)
+  // About (0.88..1.0): 340deg (Front: portrait with 3D tilt)
   const rotateY = useTransform(
     smoothProgress,
-    [0, 0.12, 0.26, 0.50, 0.65, 0.85, 1],
-    [0, 0, 180, 180, 340, 340, 340]
+    [0, 0.18, 0.38, 0.68, 0.88, 1],
+    [0, 0, 180, 180, 340, 340]
   );
 
   // 3. 2D Rotation (rotateZ):
-  // Hero: 0deg -> Service: 10deg -> About: 5deg (Framer exact)
+  // Hero: 0deg -> Expectations: 10deg -> About: 5deg (Framer exact)
   const rotateZ = useTransform(
     smoothProgress,
-    [0, 0.12, 0.26, 0.50, 0.65, 0.85, 1],
-    [0, 0, 10, 10, 5, 5, 5]
+    [0, 0.18, 0.38, 0.68, 0.88, 1],
+    [0, 0, 10, 10, 5, 5]
   );
 
   // 4. Scale:
-  // Hero: 1.0 -> Service: 0.9 -> About: 1.0 (Framer exact)
+  // Hero: 1.0 -> Expectations: 0.9 -> About: 1.0 (Framer exact)
   const baseScale = useTransform(
     smoothProgress,
-    [0, 0.12, 0.26, 0.50, 0.65, 0.85, 1],
-    [1, 1, 0.9, 0.9, 1, 1, 1]
+    [0, 0.18, 0.38, 0.68, 0.88, 1],
+    [1, 1, 0.9, 0.9, 1, 1]
   );
 
   // 5. Badge Opacity & Scale:
   // Visible in Hero, hidden during Back face in Service, returns in About
   const badgeOpacity = useTransform(
     smoothProgress,
-    [0, 0.12, 0.20, 0.55, 0.65, 1],
+    [0, 0.18, 0.28, 0.70, 0.85, 1],
     [1, 1, 0, 0, 1, 1]
   );
   const badgeScale = useTransform(
     smoothProgress,
-    [0, 0.12, 0.20, 0.55, 0.65, 1],
+    [0, 0.18, 0.28, 0.70, 0.85, 1],
     [1, 1, 0.2, 0.2, 1, 1]
   );
 
@@ -221,7 +226,7 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
       <ExpectationsSection hideDesktopSlot={false} />
 
       {/* 3. About Section */}
-      <AboutSection siteSettings={siteSettings} hideDesktopSlot={true} />
+      <AboutSection siteSettings={siteSettings} hideDesktopSlot={false} />
     </div>
   );
 }

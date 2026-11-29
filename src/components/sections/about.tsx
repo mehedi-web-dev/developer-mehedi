@@ -99,23 +99,11 @@ export function AboutSection({
           </div>
         </div>
 
-        {/* Right Column: Exact 340px width slot for the 3D Sticky Flipping Card */}
-        <div className="lg:col-span-5 flex justify-center items-center">
-          {hideDesktopSlot && (
-            <div className="hidden lg:block w-[340px] h-[476px] pointer-events-none" />
+        {/* Right Column: Exact 340px width slot for the 3D Sticky Flipping Card on desktop; hidden on mobile */}
+        <div className="hidden lg:flex lg:col-span-5 justify-center items-center">
+          {!hideDesktopSlot && (
+            <div className="w-[340px] h-[476px] pointer-events-none" />
           )}
-
-          {/* Mobile fallback: In-flow Portrait Card with Waving Badge */}
-          <div className="lg:hidden relative w-full max-w-[300px] sm:max-w-[320px] h-[380px] sm:h-[420px] rounded-[20px] overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-2xl bg-[#16171a] mt-8">
-            <img
-              src={portraitImage}
-              alt="Mehedi Hasan"
-              className="w-full h-full object-cover object-top"
-            />
-            <div className="absolute -bottom-2 -left-2 z-20 w-14 h-14 rounded-full bg-[#00f0ff] text-black shadow-2xl border-4 border-white dark:border-[#0c0d0e] flex items-center justify-center font-bold text-2xl select-none">
-              👋
-            </div>
-          </div>
         </div>
       </div>
     </section>
