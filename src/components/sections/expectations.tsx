@@ -3,7 +3,11 @@
 import * as React from "react";
 import { AccordionItem } from "@/components/ui/accordion-item";
 
-export function ExpectationsSection() {
+export interface ExpectationsSectionProps {
+  slotRef?: React.Ref<HTMLDivElement>;
+}
+
+export function ExpectationsSection({ slotRef }: ExpectationsSectionProps = {}) {
   const [openIndex, setOpenIndex] = React.useState<number>(-1);
 
   const expectations = [
@@ -90,13 +94,20 @@ export function ExpectationsSection() {
           </div>
         </div>
 
-        {/* Right Column: In-flow Workspace Image Card within Section Border */}
-        <div className="flex lg:col-span-5 justify-center items-center">
-          <div className="relative w-full max-w-[340px] sm:max-w-[360px] h-[400px] sm:h-[450px] xl:h-[480px] rounded-[28px] overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-2xl bg-[#16171a] group">
+        {/* Right Column: Slot reserved on Desktop for the 3D Sticky Flipping Card */}
+        <div className="lg:col-span-5 flex justify-center items-center">
+          {/* Desktop: Slot placeholder measured for pixel-perfect 3D card landing */}
+          <div
+            ref={slotRef}
+            className="hidden lg:block w-[300px] sm:w-[320px] xl:w-[340px] h-[400px] sm:h-[440px] xl:h-[476px] rounded-[28px]"
+          />
+
+          {/* Mobile: In-flow Workspace Image Card */}
+          <div className="lg:hidden relative w-full max-w-[320px] sm:max-w-[340px] h-[380px] sm:h-[420px] rounded-[28px] overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-2xl bg-[#16171a]">
             <img
               src="/developer-desk.jpg"
               alt="Mehedi Hasan - Developer Workspace"
-              className="w-full h-full object-cover object-[70%_center] transition-transform duration-500 group-hover:scale-105"
+              className="w-full h-full object-cover object-[70%_center]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-black/60 backdrop-blur-md border border-white/10 text-xs">
