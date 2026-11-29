@@ -1,0 +1,59 @@
+name: Deploy Frontend to cPanel
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Next.js Standalone
+        env:
+          INTERNAL_BACKEND_URL: https://api.mehedihasanbd.com
+          NEXT_PUBLIC_API_URL: https://api.mehedihasanbd.com
+          NEXT_PUBLIC_SITE_URL: https://mehedihasanbd.com
+        run: |
+          npm run build
+          cp -r public .next/standalone/public
+          cp -r .next/static .next/standalone/.next/static
+          cd .next/standalone && tar -czf ../../deploy-frontend.tar.gz .
+
+      - name: Upload Build Archive to cPanel
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.CPANEL_HOST }}
+          username: ${{ secrets.CPANEL_USER }}
+          password: ${{ secrets.CPANEL_PASSWORD }}
+          port: ${{ secrets.CPANEL_PORT || 99 }}
+          source: "deploy-frontend.tar.gz"
+          target: "~/portfolio-frontend"
+
+      - name: Extract & Restart Passenger Node.js App
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.CPANEL_HOST }}
+          username: ${{ secrets.CPANEL_USER }}
+          password: ${{ secrets.CPANEL_PASSWORD }}
+          port: ${{ secrets.CPANEL_PORT || 99 }}
+          script: |
+            cd ~/portfolio-frontend
+            tar -xzf deploy-frontend.tar.gz
+            rm -f deploy-frontend.tar.gz
+            chmod -R u+rwX,go+rX ~/portfolio-frontend
+            mkdir -p tmp
+            touch tmp/restart.txt
