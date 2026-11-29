@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -15,14 +15,52 @@ export function ContactSection() {
   });
   const [submitted, setSubmitted] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setError(null);
+
+    const payload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      subject: `Project Inquiry: ${formData.service || "Web Development"}`,
+      message: `Phone / WhatsApp: ${formData.phone || "N/A"}\nDesired Service: ${formData.service || "Web Development"}\n\nClient Project Brief:\n${formData.message.trim()}`,
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || data.error || "Failed to send message. Please try again or reach out on WhatsApp.");
+      }
+
       setSubmitted(true);
-    }, 800);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        service: "",
+        message: "",
+      });
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to send message. Please try again or reach out on WhatsApp."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -92,13 +130,14 @@ export function ContactSection() {
                 <h3 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2">
                   Thank you for reaching out!
                 </h3>
-                <p className="text-zinc-600 dark:text-zinc-400 max-w-md mx-auto text-sm">
+                <p className="text-zinc-600 dark:text-zinc-400 max-w-md mx-auto text-sm mb-6 leading-relaxed">
                   I have received your inquiry and will respond within 24 hours to discuss details and scheduling.
                 </p>
                 <button
                   type="button"
                   onClick={() => {
                     setSubmitted(false);
+                    setError(null);
                     setFormData({
                       name: "",
                       email: "",
@@ -107,9 +146,9 @@ export function ContactSection() {
                       message: "",
                     });
                   }}
-                  className="mt-6 px-6 py-2.5 rounded-full bg-zinc-100 hover:bg-zinc-200 dark:bg-white/10 dark:hover:bg-white/15 text-zinc-900 dark:text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+                  className="px-6 py-2.5 rounded-full bg-[#c6ff00] text-black font-semibold text-xs uppercase tracking-wider hover:bg-[#d4ff33] transition-colors cursor-pointer"
                 >
-                  Send another message
+                  Send Another Message
                 </button>
               </motion.div>
             ) : (
@@ -123,7 +162,7 @@ export function ContactSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-xs font-semibold text-[#65a30d] dark:text-[#c6ff00] uppercase tracking-wider mb-2">
-                      Name *
+                      Your Name *
                     </label>
                     <input
                       type="text"
@@ -139,7 +178,7 @@ export function ContactSection() {
 
                   <div>
                     <label className="block text-xs font-semibold text-[#65a30d] dark:text-[#c6ff00] uppercase tracking-wider mb-2">
-                      Email *
+                      Email Address *
                     </label>
                     <input
                       type="email"
@@ -220,6 +259,12 @@ export function ContactSection() {
                     className="w-full bg-zinc-50 dark:bg-[#1b1c20] border border-black/15 dark:border-white/10 rounded-xl px-4 py-3 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#65a30d] dark:focus:border-[#c6ff00] focus:ring-1 focus:ring-[#c6ff00] transition-colors resize-none"
                   />
                 </div>
+
+                {error && (
+                  <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 dark:text-red-400 text-xs sm:text-sm font-medium">
+                    {error}
+                  </div>
+                )}
 
                 <motion.button
                   whileHover={{ scale: 1.01 }}
