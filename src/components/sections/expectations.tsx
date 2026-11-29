@@ -3,11 +3,7 @@
 import * as React from "react";
 import { AccordionItem } from "@/components/ui/accordion-item";
 
-export interface ExpectationsSectionProps {
-  hideDesktopSlot?: boolean;
-}
-
-export function ExpectationsSection({ hideDesktopSlot = false }: ExpectationsSectionProps = {}) {
+export function ExpectationsSection() {
   const [openIndex, setOpenIndex] = React.useState<number>(-1);
 
   const expectations = [
@@ -56,7 +52,7 @@ export function ExpectationsSection({ hideDesktopSlot = false }: ExpectationsSec
 
   return (
     <section id="expectations" className="py-24 px-4 sm:px-6 max-w-6xl mx-auto border-t border-black/10 dark:border-white/10">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* Left Column Content & Accordions */}
         <div className="lg:col-span-7">
           <span className="text-xs uppercase tracking-widest text-[#0284c7] dark:text-[#00f0ff] font-mono font-semibold block mb-2">
@@ -89,17 +85,31 @@ export function ExpectationsSection({ hideDesktopSlot = false }: ExpectationsSec
               Guaranteed delivery within 7-10 days
             </p>
             <p className="pl-4">
-              No endless delays or vague timelines â€” just a disciplined, well-crafted development process from first sketch to live launch.
+              No endless delays or vague timelines — just a disciplined, well-crafted development process from first sketch to live launch.
             </p>
           </div>
         </div>
 
-        {/* Right Column: Slot reserved on Desktop for the 3D Sticky Flipping Card. Hidden on responsive/mobile */}
-        <div className="hidden lg:flex lg:col-span-5 justify-center">
-          <div className="w-[340px] h-[476px]" />
+        {/* Right Column: In-flow Workspace Image Card within Section Border */}
+        <div className="flex lg:col-span-5 justify-center items-center">
+          <div className="relative w-full max-w-[340px] sm:max-w-[360px] h-[400px] sm:h-[450px] xl:h-[480px] rounded-[28px] overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-2xl bg-[#16171a] group">
+            <img
+              src="/developer-desk.jpg"
+              alt="Mehedi Hasan - Developer Workspace"
+              className="w-full h-full object-cover object-[70%_center] transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-black/60 backdrop-blur-md border border-white/10 text-xs">
+              <span className="text-[#00f0ff] font-bold block font-mono text-[11px] uppercase tracking-wider">
+                Engineering Workspace
+              </span>
+              <span className="text-zinc-300 text-[11px]">
+                High-Performance Web &amp; WordPress Architecture
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-

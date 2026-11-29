@@ -9,12 +9,10 @@ import type { SiteSettings } from "@/types";
 
 export interface AboutSectionProps {
   siteSettings?: SiteSettings | null;
-  hideDesktopSlot?: boolean;
 }
 
 export function AboutSection({
   siteSettings: initialSettings,
-  hideDesktopSlot = false,
 }: AboutSectionProps = {}) {
   const [settings, setSettings] = React.useState<SiteSettings | null>(initialSettings || null);
 
@@ -41,7 +39,7 @@ export function AboutSection({
             Bridging Creative Vision with Engineering Precision
           </h2>
           <p className="text-zinc-700 dark:text-zinc-300 text-sm sm:text-base leading-relaxed mb-4">
-            Over the past 3+ years, I have specialized in WordPress and modern frontend web engineeringâ€”delivering more than 80 successful projects for international businesses, creative agencies, and founders.
+            Over the past 3+ years, I have specialized in WordPress and modern frontend web engineering—delivering more than 80 successful projects for international businesses, creative agencies, and founders.
           </p>
           <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed mb-8">
             Whether building bespoke Elementor Pro layouts, high-converting WooCommerce stores, or lightning-fast web applications with Next.js, React, and TypeScript, my goal is always the same: clean, scalable code and designs that convert.
@@ -85,7 +83,7 @@ export function AboutSection({
                   window.history.replaceState(null, "", "/#contact");
                 }
               }}
-              className="px-6 py-3 rounded-full bg-[#00f0ff] hover:bg-[#38bdf8] text-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center gap-2"
+              className="px-6 py-3 rounded-full bg-[#00f0ff] hover:bg-[#38bdf8] text-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer"
             >
               <span>Let&apos;s Connect</span>
               <ChevronRight className="w-4 h-4" />
@@ -99,12 +97,21 @@ export function AboutSection({
           </div>
         </div>
 
-        {/* Right Column: Slot reserved on Desktop for the 3D Sticky Flipping Card. Hidden on responsive/mobile */}
-        <div className="hidden lg:flex lg:col-span-5 justify-center">
-          <div className="w-[320px] xl:w-[350px] h-[450px] xl:h-[490px]" />
+        {/* Right Column: In-flow Portrait Card within Section Border */}
+        <div className="flex lg:col-span-5 justify-center items-center">
+          <div className="relative w-full max-w-[320px] sm:max-w-[340px] xl:max-w-[360px] h-[400px] sm:h-[450px] xl:h-[480px] rounded-[28px] overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-2xl bg-[#16171a] group">
+            <img
+              src={portraitImage}
+              alt="Mehedi Hasan"
+              className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            {/* FLOATING "HI" / WAVING BADGE */}
+            <div className="absolute -bottom-2 -left-2 z-20 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#00f0ff] text-black shadow-2xl border-4 border-white dark:border-[#0c0d0e] flex items-center justify-center font-bold text-2xl select-none">
+              👋
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-
