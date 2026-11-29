@@ -18,7 +18,7 @@ export function HeroSection({
   return (
     <section
       id="hero"
-      className="relative w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-0 lg:pb-0 flex flex-col justify-center min-h-screen overflow-x-hidden"
+      className="relative w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-0 lg:pb-0 flex flex-col justify-center lg:min-h-screen overflow-x-hidden"
     >
       {/* 3-Column Desktop Horizontal Lockup matching Framer Reference */}
       <div className="w-full grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-4 lg:gap-6 xl:gap-8">

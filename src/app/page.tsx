@@ -7,7 +7,13 @@ import {
   FAQSection,
   ContactSection,
 } from "@/components/sections";
-import { getSiteSettings, getProjects } from "@/services";
+import {
+  getSiteSettings,
+  getProjects,
+  getServices,
+  getApprovedReviews,
+  getActiveFAQs,
+} from "@/services";
 
 export const dynamic = "force-dynamic";
 
@@ -34,12 +40,16 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [siteSettings, initialProjects] = await Promise.all([
-    getSiteSettings().catch(() => null),
-    getProjects({ limit: 100 })
-      .then((r) => r.projects)
-      .catch(() => null),
-  ]);
+  const [siteSettings, initialProjects, initialServicesData, initialReviews, initialFaqs] =
+    await Promise.all([
+      getSiteSettings().catch(() => null),
+      getProjects({ limit: 100 })
+        .then((r) => r.projects)
+        .catch(() => null),
+      getServices({ limit: 100 }).catch(() => null),
+      getApprovedReviews(10).catch(() => null),
+      getActiveFAQs().catch(() => null),
+    ]);
 
   return (
     <div className="flex flex-col bg-transparent text-[var(--foreground)] selection:bg-[#00f0ff] selection:text-black">
@@ -47,20 +57,19 @@ export default async function Home() {
       <ScrollStoryWrapper siteSettings={siteSettings} />
 
       {/* Services & Automation Section */}
-      <ServicesPreviewSection />
+      <ServicesPreviewSection initialServices={initialServicesData?.services} />
 
       {/* Featured Projects Section */}
       <ProjectsPreviewSection initialProjects={initialProjects} />
 
       {/* Testimonials & Proof Section */}
-      <ReviewsSection />
+      <ReviewsSection initialReviews={initialReviews} />
 
       {/* Frequently Asked Questions */}
-      <FAQSection />
+      <FAQSection initialFaqs={initialFaqs} />
 
       {/* Contact Form & WhatsApp */}
       <ContactSection />
     </div>
   );
 }
-

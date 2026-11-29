@@ -2,55 +2,97 @@
 
 import * as React from "react";
 import { AccordionItem } from "@/components/ui/accordion-item";
+import { getServices } from "@/services";
+import type { ServiceItem } from "@/types";
 
-export function ServicesPreviewSection() {
+export interface ServicesPreviewSectionProps {
+  initialServices?: ServiceItem[] | null;
+}
+
+const defaultServices = [
+  {
+    title: "WordPress Website Design & Development",
+    subtitle:
+      "Professional, responsive WordPress websites tailored to business goals and user experience.",
+    items: [
+      "Custom website design",
+      "Responsive layouts",
+      "WordPress setup",
+      "Content management",
+      "Essential SEO setup",
+    ],
+  },
+  {
+    title: "Elementor Pro Website Design",
+    subtitle:
+      "Modern Elementor websites with custom layouts, reusable sections, and responsive design.",
+    items: [
+      "Custom Elementor layouts",
+      "Landing page design",
+      "Theme customization",
+      "Responsive optimization",
+      "Design refinement",
+    ],
+  },
+  {
+    title: "WooCommerce Store Development",
+    subtitle:
+      "Professional WooCommerce stores designed to showcase products and support online sales.",
+    items: [
+      "Store setup",
+      "Product configuration",
+      "Shop and product page design",
+      "Cart and checkout customization",
+      "Responsive optimization",
+    ],
+  },
+  {
+    title: "WordPress Malware Removal & Security",
+    subtitle:
+      "Manual WordPress malware investigation, malicious code removal, and security cleanup.",
+    items: [
+      "Malware investigation",
+      "Backdoor identification",
+      "Malicious file removal",
+      "Database inspection",
+      "Security hardening",
+    ],
+  },
+];
+
+export function ServicesPreviewSection({
+  initialServices,
+}: ServicesPreviewSectionProps = {}) {
+  const [services, setServices] = React.useState<ServiceItem[]>(initialServices || []);
   const [openIndex, setOpenIndex] = React.useState<number>(-1);
 
-  const services = [
-    {
-      title: "Custom WordPress & Elementor Pro",
-      subtitle:
-        "Pixel-perfect, fully responsive WordPress websites built with custom post types, dynamic listings (Crocoblock), and intuitive theme options.",
-      items: [
-        "Figma/XD to pixel-perfect WordPress conversion",
-        "Custom Elementor Pro widgets and reusable design systems",
-        "Clean, bloated-plugin-free architecture for maximum speed",
-      ],
-    },
-    {
-      title: "Modern Frontend Web Apps (React & Next.js)",
-      subtitle:
-        "High-performance, dynamic web applications utilizing the modern React ecosystem, server-side rendering, and responsive Tailwind UI.",
-      items: [
-        "Next.js App Router with server components and edge rendering",
-        "TypeScript for bulletproof stability and type safety",
-        "Fluid micro-interactions and animations powered by Framer Motion",
-      ],
-    },
-    {
-      title: "E-Commerce & High-Converting Stores",
-      subtitle:
-        "Robust WooCommerce platforms optimized for smooth checkout flows, secure payment gateways, and effortless inventory management.",
-      items: [
-        "Custom cart and multi-step checkout optimization",
-        "Stripe, PayPal, and international payment integrations",
-        "Conversion rate optimization (CRO) and product filters",
-      ],
-    },
-    {
-      title: "Speed Optimization, SEO & Security Hardening",
-      subtitle:
-        "Comprehensive technical audits, Core Web Vitals optimization, on-page SEO structuring, and ironclad malware protection.",
-      items: [
-        "90+ Google PageSpeed and GTmetrix optimization scores",
-        "Schema markup, semantic HTML, and search indexing",
-        "Security hardening, firewall configuration, and malware cleanup",
-      ],
-    },
-  ];
+  React.useEffect(() => {
+    if (!initialServices || initialServices.length === 0) {
+      getServices({ limit: 100 })
+        .then((res) => {
+          if (res?.services && res.services.length > 0) {
+            setServices(res.services);
+          }
+        })
+        .catch((err) => {
+          console.error("[ServicesPreviewSection] Failed to fetch services:", err);
+        });
+    }
+  }, [initialServices]);
+
+  const displayServices =
+    services.length > 0
+      ? services
+          .filter((s) => s.published !== false)
+          .map((s) => ({
+            title: s.title,
+            subtitle: s.shortDescription || s.description,
+            items: s.features || [],
+          }))
+      : defaultServices;
 
   return (
-    <section id="services" className="py-20 px-4 sm:px-6 max-w-5xl mx-auto">
+    <section id="services" className="py-14 sm:py-20 px-4 sm:px-6 max-w-5xl mx-auto border-t border-black/10 dark:border-white/10">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
         {/* Left Column */}
         <div className="md:col-span-5">
@@ -67,7 +109,7 @@ export function ServicesPreviewSection() {
 
         {/* Right Column Accordions */}
         <div className="md:col-span-7 border-t border-black/10 dark:border-white/10 divide-y divide-black/10 dark:divide-white/10">
-          {services.map((item, idx) => (
+          {displayServices.map((item, idx) => (
             <AccordionItem
               key={idx}
               number={`0${idx + 1}.`}
@@ -83,4 +125,3 @@ export function ServicesPreviewSection() {
     </section>
   );
 }
-
