@@ -32,7 +32,7 @@ export function PublicLayoutShell({ children }: PublicLayoutShellProps) {
     <>
       <AnimatedBackground />
       <Navbar />
-      <main className="relative z-10 flex-1 w-full overflow-x-hidden">{children}</main>
+      <main className="relative z-10 flex-1 w-full">{children}</main>
       <Footer />
       <FramerThemeToggle />
     </>

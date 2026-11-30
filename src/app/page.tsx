@@ -53,7 +53,7 @@ export default async function Home() {
     ]);
 
   return (
-    <div className="flex flex-col bg-transparent text-[var(--foreground)] selection:bg-[#00f0ff] selection:text-black overflow-x-hidden w-full max-w-full">
+    <div className="flex flex-col bg-transparent text-[var(--foreground)] selection:bg-[#00f0ff] selection:text-black w-full max-w-full">
       {/* Unified 3D Scroll Story: Hero + Services/Expectations + About with Sticky 3D Flipping Card */}
       <ScrollStoryWrapper siteSettings={siteSettings} />
 

@@ -112,7 +112,7 @@ export default function RootLayout({
       <head>
         <JsonLd data={[getPersonJsonLd(), getWebSiteJsonLd()]} />
       </head>
-      <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--primary)]/20 overflow-x-hidden w-full max-w-full">
+      <body className="min-h-full flex flex-col bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--primary)]/20 w-full max-w-full">
         <CustomCursor />
         <AppProviders>
           <PublicLayoutShell>{children}</PublicLayoutShell>
