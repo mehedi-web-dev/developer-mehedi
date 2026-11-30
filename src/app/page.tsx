@@ -62,8 +62,8 @@ export default async function Home() {
       {/* Featured Projects Section */}
       <ProjectsPreviewSection initialProjects={initialProjects} />
 
-      {/* Testimonials & Proof Section */}
-      <ReviewsSection initialReviews={initialReviews} />
+      {/* Testimonials & Proof Section (Temporarily commented out) */}
+      {/* <ReviewsSection initialReviews={initialReviews} /> */}
 
       {/* Frequently Asked Questions */}
       <FAQSection initialFaqs={initialFaqs} />
