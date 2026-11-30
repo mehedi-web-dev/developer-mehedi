@@ -53,17 +53,11 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col bg-transparent text-[var(--foreground)] selection:bg-[#00f0ff] selection:text-black">
-      {/* Unified 3D Scroll Story: Hero + Expectations + About with Sticky 3D Flipping Card */}
+      {/* Unified 3D Scroll Story: Hero + Services/Expectations + About with Sticky 3D Flipping Card */}
       <ScrollStoryWrapper siteSettings={siteSettings} />
-
-      {/* Services & Automation Section */}
-      <ServicesPreviewSection initialServices={initialServicesData?.services} />
 
       {/* Featured Projects Section */}
       <ProjectsPreviewSection initialProjects={initialProjects} />
-
-      {/* Testimonials & Proof Section (Temporarily commented out) */}
-      {/* <ReviewsSection initialReviews={initialReviews} /> */}
 
       {/* Frequently Asked Questions */}
       <FAQSection initialFaqs={initialFaqs} />

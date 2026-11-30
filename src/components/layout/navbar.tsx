@@ -37,9 +37,8 @@ export function Navbar() {
 
   const navLinks = [
     { label: "Home", href: "/" },
+    { label: "Services", href: "/#expectations" },
     { label: "About Me", href: "/#about" },
-    { label: "Web development", href: "/#expectations" },
-    { label: "Services", href: "/#services" },
     { label: "Portfolio", href: "/#portfolio-preview" },
   ];
 
