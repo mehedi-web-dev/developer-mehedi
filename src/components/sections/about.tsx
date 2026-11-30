@@ -41,17 +41,49 @@ export function AboutSection({
             Bridging Creative Vision with Engineering Precision
           </h2>
           <p className="text-zinc-700 dark:text-zinc-300 text-sm sm:text-base leading-relaxed mb-4">
-            Over the past 3+ years, I have specialized in WordPress and modern frontend web engineering—delivering more than 80 successful projects for international businesses, creative agencies, and founders.
+            Over the past 1.5+ years, I have specialized in WordPress and modern frontend web engineering—delivering more than 80 successful projects for international businesses, creative agencies, and founders.
           </p>
-          <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed mb-8">
+          <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed mb-4">
             Whether building bespoke Elementor Pro layouts, high-converting WooCommerce stores, or lightning-fast web applications with Next.js, React, and TypeScript, my goal is always the same: clean, scalable code and designs that convert.
           </p>
+
+          {/* Programming Journey & Hobbies / Personality */}
+          <div className="mb-6 space-y-3 p-4 sm:p-5 rounded-2xl bg-black/5 dark:bg-white/[0.03] border border-black/10 dark:border-white/10 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300">
+            <div>
+              <span className="font-bold text-zinc-900 dark:text-white block font-mono text-[11px] uppercase tracking-wider text-[#0284c7] dark:text-[#00f0ff] mb-1">
+                🚀 My Journey
+              </span>
+              <p className="leading-relaxed">
+                My coding journey started with a deep curiosity for how websites function—experimenting with HTML, CSS, and JavaScript. That fascination grew into mastering WordPress architecture, custom Elementor development, and evolving into modern full-stack engineering with Next.js, TypeScript, and MongoDB.
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-black/10 dark:border-white/10">
+              <span className="font-bold text-zinc-900 dark:text-white block font-mono text-[11px] uppercase tracking-wider text-[#0284c7] dark:text-[#00f0ff] mb-1">
+                ⚽ Beyond the Screen
+              </span>
+              <p className="leading-relaxed mb-2.5">
+                When I&apos;m not writing code or debugging databases, I love playing football, discovering new tech trends, enjoying coffee with lo-fi beats, and traveling to peaceful places to recharge creative energy.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1 font-mono text-[11px]">
+                <span className="px-2.5 py-1 rounded-full bg-white dark:bg-zinc-800 border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300">
+                  ⚽ Football &amp; Sports
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-white dark:bg-zinc-800 border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300">
+                  ✈️ Travel &amp; Nature
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-white dark:bg-zinc-800 border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300">
+                  📚 Tech Research
+                </span>
+              </div>
+            </div>
+          </div>
 
           {/* Animated Counters Grid */}
           <div className="grid grid-cols-3 gap-3 sm:gap-6 py-6 border-y border-black/10 dark:border-white/10 mb-8">
             <div>
               <div className="text-3xl sm:text-5xl font-display font-extrabold text-[#0284c7] dark:text-[#00f0ff]">
-                <AnimatedCounter from={0} to={3} suffix="+" />
+                <AnimatedCounter from={0} to={1.5} decimals={1} suffix="+" />
               </div>
               <p className="text-[11px] sm:text-xs md:text-sm text-zinc-500 dark:text-zinc-400 font-medium mt-1">
                 Years Experience

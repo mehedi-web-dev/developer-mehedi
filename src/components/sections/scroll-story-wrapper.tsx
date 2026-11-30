@@ -88,17 +88,34 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
     [1, 1, 0.9, 0.9, 1, 1]
   );
 
-  // 5. Badge Opacity & Scale:
+  // 5. Card Exit Animation (Prevents overlapping GitHub Activity & lower sections):
+  // Visible across Hero (0..0.18), Expectations (0.38..0.68), and About (0.88..0.91).
+  // As the user leaves About (0.91..0.97), smoothly translate up and fade out so it never spills over.
+  const cardOpacity = useTransform(
+    smoothProgress,
+    [0, 0.91, 0.97, 1],
+    [1, 1, 0, 0]
+  );
+  const cardY = useTransform(
+    smoothProgress,
+    [0, 0.91, 0.97, 1],
+    [0, 0, -80, -120]
+  );
+  const cardVisibility = useTransform(smoothProgress, (val) =>
+    val >= 0.97 ? "hidden" : "visible"
+  );
+
+  // 6. Badge Opacity & Scale:
   // Visible in Hero, hidden during Back face in Service, returns in About
   const badgeOpacity = useTransform(
     smoothProgress,
-    [0, 0.18, 0.28, 0.70, 0.85, 1],
-    [1, 1, 0, 0, 1, 1]
+    [0, 0.18, 0.28, 0.70, 0.85, 0.92, 0.97, 1],
+    [1, 1, 0, 0, 1, 1, 0, 0]
   );
   const badgeScale = useTransform(
     smoothProgress,
-    [0, 0.18, 0.28, 0.70, 0.85, 1],
-    [1, 1, 0.2, 0.2, 1, 1]
+    [0, 0.18, 0.28, 0.70, 0.85, 0.92, 0.97, 1],
+    [1, 1, 0.2, 0.2, 1, 1, 0.5, 0]
   );
 
   // "Hi" / waving hand badge toggle animation
@@ -126,6 +143,9 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
           <motion.div
             style={{
               x,
+              y: cardY,
+              opacity: cardOpacity,
+              visibility: cardVisibility,
               rotateY,
               rotate: rotateZ,
               scale: baseScale,

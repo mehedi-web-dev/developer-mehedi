@@ -39,6 +39,8 @@ export function Navbar() {
     { label: "Home", href: "/" },
     { label: "Services", href: "/#expectations" },
     { label: "About Me", href: "/#about" },
+    { label: "Skills", href: "/#tech-stack" },
+    { label: "Experience", href: "/#education-experience" },
     { label: "Portfolio", href: "/#portfolio-preview" },
   ];
 
@@ -90,7 +92,7 @@ export function Navbar() {
           </Link>
 
           {/* Horizontal Desktop Navigation Links with 3D Cube Roll Effect */}
-          <div className="flex items-center gap-7 text-[13.5px] font-sans font-medium">
+          <div className="flex items-center gap-5 xl:gap-7 text-[13px] xl:text-[13.5px] font-sans font-medium">
             {navLinks.map((item) => {
               const isHovered = hoveredLink === item.label;
               return (

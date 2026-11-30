@@ -38,10 +38,20 @@ SalonBook is a full-stack salon and barber appointment booking platform designed
 - **Stripe Payments:** Integrated Stripe Checkout for secure online deposit and payment processing.
 - **Customer & Admin Dashboards:** Dedicated portal for appointment tracking, booking management, and revenue analytics.
 
+### Challenges Faced During Development
+- **Concurrent Slot Conflicts:** Solving race conditions where two customers attempt to book the exact same barber time slot simultaneously. Addressed by designing atomic database reservation checks before redirecting to Stripe Checkout.
+- **Webhook Synchronization:** Ensuring asynchronous Stripe webhook lifecycle events reliably update appointment statuses even during intermittent network delays.
+- **Responsive Calendar UI:** Building an intuitive calendar and slot selector that remains frictionless on small mobile screens.
+
 ### Technical Engineering & Architecture
 - **Frontend:** Next.js App Router, React, TypeScript, Tailwind CSS, and Recharts for dashboard data visualization.
 - **Backend & Database:** Node.js, Express.js REST API with MongoDB Native Driver for high-concurrency database queries.
 - **Payments & Storage:** Stripe Checkout for transactions and ImgBB CDN integration for fast cloud photo delivery.
+
+### Potential Improvements & Future Plans
+- **Automated WhatsApp / SMS Reminders:** Integrating Twilio to send automated appointment reminders 24 hours in advance to reduce no-shows.
+- **Google Calendar Sync:** Two-way synchronization enabling barbers to see their bookings directly in personal mobile calendars.
+- **Barber Tip & Commission Engine:** Automated tip calculation and payout reporting inside the administrative financial dashboard.
 
 ### Project Outcome
 A battle-tested, production-ready appointment platform providing frictionless customer booking and automated schedule administration for barbershops and salons.`,
@@ -78,8 +88,10 @@ A battle-tested, production-ready appointment platform providing frictionless cu
     description: `### Project Overview
 Morning Football Academy is a comprehensive athletic management system designed to track players, organize competitive tournaments, record match results, and celebrate standout player performance through a responsive public platform and administrative portal.
 
-### The Challenge
-The academy previously operated on fragmented spreadsheets and manual message threads to track player rosters, tournament standings, and goal tallies. They needed an all-in-one platform to automate fixtures, compute league tables, and highlight player development.
+### Challenges Faced During Development
+- **Dynamic Tournament Standings Calculation:** Computing point standings, goal differential, and tie-breakers in real-time across round-robin fixtures without delaying page rendering.
+- **Fragmented Data Consolidation:** Transitioning the academy from legacy manual spreadsheets to a normalized MongoDB document model with zero historical record loss.
+- **Complex Match Formats:** Supporting both single-match results and multi-game series (Best-of-3 and Best-of-5 brackets) with conditional point allocation.
 
 ### Technical Engineering & Architecture
 - **Player & Squad Profiles:** Detailed player bio cards with match statistics, goals, assists, and player photography.
@@ -87,6 +99,11 @@ The academy previously operated on fragmented spreadsheets and manual message th
 - **Friendly Series Format:** Best-of-3 and Best-of-5 tournament bracket scheduling and point calculation.
 - **Live Leaderboards:** Real-time top scorer and top assist trackers on the public homepage.
 - **Architecture:** Next.js and TypeScript frontend paired with Express.js REST API, Better Auth authentication, and MongoDB storage.
+
+### Potential Improvements & Future Plans
+- **Live Match WebSocket Commentary:** Real-time push score alerts and match event timelines during tournament finals.
+- **Player Video Clips:** Integration of video highlight clipping allowing coaches to attach replay video clips directly to player profile cards.
+- **Automated PDF Tournament Brackets:** Instant downloadable tournament fixture PDFs and certificates for participating teams.
 
 ### Project Outcome
 Centralized athletic administration that empowers coaches, inspires young players with live performance tracking, and keeps parents informed.`,
@@ -123,8 +140,10 @@ Centralized athletic administration that empowers coaches, inspires young player
     description: `### Project Overview
 StudioSpace is a peer-to-peer creative workspace and production studio rental marketplace connecting photographers, podcasters, and videographers with creative studio spaces.
 
-### The Challenge
-Creative professionals often struggle to discover specialized studio facilities with specific acoustic treatments, lighting grids, and backdrops. At the same time, studio owners require a reliable mechanism to manage hourly availability and bookings.
+### Challenges Faced During Development
+- **Complex Granular Filtering:** Developing search queries across equipment types (strobe lighting, audio isolation, cyclorama dimensions) while maintaining sub-100ms response times.
+- **Hourly Booking Time Conflicts:** Preventing booking overlap across differing rental slots with timezone conversions.
+- **Image Optimization:** Handling large 4K studio photography uploads without compromising mobile loading speed.
 
 ### Technical Engineering & Architecture
 - **Marketplace Listings:** Dynamic studio directory with search, filter by equipment/amenity, and location mapping.
@@ -132,6 +151,11 @@ Creative professionals often struggle to discover specialized studio facilities 
 - **Host Dashboard:** Studio hosts can create, edit, and manage their listings and review booking requests.
 - **User Dashboard:** Creators can track upcoming reservation slots and manage booking statuses.
 - **Tech Stack:** Next.js and Tailwind CSS frontend with dark/light theme support, Node.js and Express backend, MongoDB database, and Better Auth authentication.
+
+### Potential Improvements & Future Plans
+- **In-App Messaging & File Sharing:** Direct chat between studio hosts and creators for pre-booking inquiries.
+- **Interactive 360-Degree Virtual Tours:** Immersive room previews using WebGL/Three.js.
+- **Instant Booking Deposit Escrow:** Automated security deposit holds and post-booking release flows.
 
 ### Project Outcome
 A modern, intuitive rental marketplace that streamlines creative studio discovery and booking management.`,

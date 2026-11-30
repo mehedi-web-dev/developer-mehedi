@@ -11,9 +11,9 @@ export const SEO_CONFIG = {
   name: "Mehedi Hasan",
   jobTitle: "WordPress & Frontend Developer",
   shortDescription:
-    "Mehedi Hasan is a professional WordPress and Frontend Developer with 3+ years of experience and 80+ completed projects specializing in custom WordPress themes, Elementor Pro, WooCommerce, React, and Next.js.",
+    "Mehedi Hasan is a professional WordPress and Frontend Developer with 1.5+ years of experience and 80+ completed projects specializing in custom WordPress themes, Elementor Pro, WooCommerce, React, and Next.js.",
   description:
-    "Professional portfolio of Mehedi Hasan, a WordPress and Frontend Developer based in Bangladesh with 3+ years of experience and 80+ delivered projects. Specializing in custom WordPress development, Elementor Pro websites, WooCommerce solutions, and modern React/Next.js frontend engineering.",
+    "Professional portfolio of Mehedi Hasan, a WordPress and Frontend Developer based in Bangladesh with 1.5+ years of experience and 80+ delivered projects. Specializing in custom WordPress development, Elementor Pro websites, WooCommerce solutions, and modern React/Next.js frontend engineering.",
   locale: "en_US",
   language: "en",
   location: "Bangladesh",

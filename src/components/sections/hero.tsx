@@ -1,6 +1,8 @@
 ﻿"use client";
 
 import * as React from "react";
+import { Download, FileText, ArrowUpRight } from "lucide-react";
+import { GithubIcon, LinkedinIcon, FacebookIcon } from "@/components/ui/icons";
 import type { SiteSettings } from "@/types";
 
 export interface HeroSectionProps {
@@ -14,6 +16,10 @@ export function HeroSection({
 }: HeroSectionProps = {}) {
   const profileImage =
     siteSettings?.personalInfo?.profileImage?.trim() || "/mehedi-avatar.png";
+
+  const resumeUrl =
+    siteSettings?.personalInfo?.resumeUrl?.trim() ||
+    "https://drive.google.com/file/d/1x1PPCaQQKWs1ShuUL5hbd256XHmVhja1/view?usp=sharing";
 
   return (
     <section
@@ -64,7 +70,7 @@ export function HeroSection({
           )}
         </div>
 
-        {/* ================= RIGHT COLUMN: DEVELOPER + SUBTITLE ================= */}
+        {/* ================= RIGHT COLUMN: DEVELOPER + SUBTITLE + RESUME & SOCIAL ================= */}
         <div className="flex flex-col items-center lg:items-start text-center lg:text-left select-none z-10 min-w-0">
           <h2 className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[clamp(3rem,4.5vw,4.8rem)] font-display font-extrabold tracking-tighter text-zinc-900 dark:text-white uppercase leading-[0.88] whitespace-nowrap">
             DEVELOPER
@@ -72,6 +78,50 @@ export function HeroSection({
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-medium leading-relaxed max-w-xs mt-3 sm:mt-4">
             WordPress / Elementor / React &amp; Next.js development specialist
           </p>
+
+          {/* Action Row: Resume Download CTA & Social Links */}
+          <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3 select-auto">
+            <a
+              href={resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00f0ff] hover:bg-[#38bdf8] text-black font-semibold text-xs uppercase tracking-wider transition-all shadow-lg shadow-[#00f0ff]/20 group cursor-pointer"
+            >
+              <Download className="w-4 h-4 stroke-[2.5] transition-transform group-hover:translate-y-0.5" />
+              <span>Download Resume</span>
+            </a>
+
+            {/* Quick Social Links */}
+            <div className="flex items-center gap-2">
+              <a
+                href="https://github.com/mehedi-web-dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[#00f0ff] hover:text-[#00f0ff] flex items-center justify-center text-zinc-700 dark:text-zinc-300 transition-all"
+                aria-label="GitHub Profile"
+              >
+                <GithubIcon className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/mehedi-hasan-dev81/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[#00f0ff] hover:text-[#00f0ff] flex items-center justify-center text-zinc-700 dark:text-zinc-300 transition-all"
+                aria-label="LinkedIn Profile"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.facebook.com/profile.php?id=61595499987155"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[#1877F2] hover:text-[#1877F2] flex items-center justify-center text-zinc-700 dark:text-zinc-300 transition-all"
+                aria-label="Facebook Profile"
+              >
+                <FacebookIcon className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

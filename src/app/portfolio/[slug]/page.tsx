@@ -157,7 +157,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-black/5 dark:bg-white/[0.04] hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-all"
               >
                 <GithubIcon className="w-4 h-4" />
-                <span>Source Code</span>
+                <span>GitHub Repository (Client)</span>
               </a>
             )}
           </div>
@@ -337,7 +337,7 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
                         {rel.shortDescription}
                       </p>
                     </div>
-                    <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-zinc-500 dark:text-zinc-400 group-hover:text-black group-hover:bg-[#00f0ff] transition-colors shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-zinc-500 dark:text-zinc-400 group-hover:!text-black dark:group-hover:!text-black group-hover:bg-[#00f0ff] transition-colors shrink-0">
                       <ArrowRight className="w-4 h-4" />
                     </div>
                   </div>

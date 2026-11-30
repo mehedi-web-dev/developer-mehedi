@@ -6,6 +6,8 @@ import {
   FAQSection,
   ContactSection,
 } from "@/components/sections";
+import { TechStackMarqueeSection } from "@/components/sections/tech-stack-marquee";
+import { ExperienceEducationSection } from "@/components/sections/experience-education";
 import {
   getSiteSettings,
   getProjects,
@@ -57,6 +59,12 @@ export default async function Home() {
 
       {/* GitHub Contributions Activity Heatmap */}
       <GitHubActivitySection />
+
+      {/* Modern Infinite Tech Stack & Tools Marquee */}
+      <TechStackMarqueeSection />
+
+      {/* Academic Qualifications & Professional Experience Track Record */}
+      <ExperienceEducationSection />
 
       {/* Featured Projects Section */}
       <ProjectsPreviewSection initialProjects={initialProjects} />
