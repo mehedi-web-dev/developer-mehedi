@@ -64,7 +64,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 relative">
+    <section id="contact" className="py-24 px-4 sm:px-6 relative overflow-x-hidden">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-12">
           {/* Avatar with Waving Hand 👋 Badge */}

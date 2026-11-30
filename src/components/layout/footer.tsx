@@ -17,7 +17,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="w-full bg-zinc-100 dark:bg-[#0c0d0e] border-t border-black/10 dark:border-white/10 text-zinc-900 dark:text-white pt-14 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-8 md:px-12 mt-20 relative z-20 transition-colors">
+    <footer className="w-full bg-zinc-100 dark:bg-[#0c0d0e] border-t border-black/10 dark:border-white/10 text-zinc-900 dark:text-white pt-14 sm:pt-20 pb-12 sm:pb-16 px-4 sm:px-8 md:px-12 mt-20 relative z-20 transition-colors overflow-x-hidden">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 pb-10 border-b border-black/10 dark:border-white/10">
           <div>

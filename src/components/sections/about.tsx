@@ -30,7 +30,7 @@ export function AboutSection({
     settings?.personalInfo?.profileImage?.trim() || "/mehedi-avatar.png";
 
   return (
-    <section id="about" className="py-10 sm:py-14 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto border-t border-black/10 dark:border-white/10 lg:min-h-screen lg:flex lg:items-center">
+    <section id="about" className="py-10 sm:py-14 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto border-t border-black/10 dark:border-white/10 lg:min-h-screen lg:flex lg:items-center overflow-x-hidden">
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Column: Bio & Counters matching depalm 600px column */}
         <div className="lg:col-span-7 max-w-[600px] w-full">

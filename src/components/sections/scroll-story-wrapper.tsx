@@ -133,7 +133,7 @@ export function ScrollStoryWrapper({ siteSettings }: ScrollStoryWrapperProps) {
   const workspaceImage = "/developer-desk.jpg";
 
   return (
-    <div ref={containerRef} className="relative w-full">
+    <div ref={containerRef} className="relative w-full overflow-x-clip">
       {/* ================= FRAMER SIGNATURE STICKY 3D FLIPPING CARD ================= */}
       <div
         className="hidden lg:block absolute inset-0 pointer-events-none z-30"
