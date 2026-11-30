@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
-import { GitHubContributions } from "@/components/ui/github-contributions";
 import { getSiteSettings } from "@/services";
 import type { SiteSettings } from "@/types";
 
@@ -31,7 +30,7 @@ export function AboutSection({
     settings?.personalInfo?.profileImage?.trim() || "/mehedi-avatar.png";
 
   return (
-    <section id="about" className="py-10 sm:py-14 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto border-t border-black/10 dark:border-white/10 flex flex-col justify-center">
+    <section id="about" className="py-10 sm:py-14 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-[1200px] mx-auto border-t border-black/10 dark:border-white/10 lg:min-h-screen lg:flex lg:items-center">
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Column: Bio & Counters matching depalm 600px column */}
         <div className="lg:col-span-7 max-w-[600px] w-full">
@@ -106,11 +105,6 @@ export function AboutSection({
             <div className="w-[340px] h-[476px] pointer-events-none" />
           )}
         </div>
-      </div>
-
-      {/* GitHub Contribution Heatmap Card */}
-      <div className="mt-12 sm:mt-16 w-full">
-        <GitHubContributions />
       </div>
     </section>
   );

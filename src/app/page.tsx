@@ -1,9 +1,8 @@
 ﻿import type { Metadata } from "next";
 import {
   ScrollStoryWrapper,
-  ServicesPreviewSection,
+  GitHubActivitySection,
   ProjectsPreviewSection,
-  ReviewsSection,
   FAQSection,
   ContactSection,
 } from "@/components/sections";
@@ -55,6 +54,9 @@ export default async function Home() {
     <div className="flex flex-col bg-transparent text-[var(--foreground)] selection:bg-[#00f0ff] selection:text-black">
       {/* Unified 3D Scroll Story: Hero + Services/Expectations + About with Sticky 3D Flipping Card */}
       <ScrollStoryWrapper siteSettings={siteSettings} />
+
+      {/* GitHub Contributions Activity Heatmap */}
+      <GitHubActivitySection />
 
       {/* Featured Projects Section */}
       <ProjectsPreviewSection initialProjects={initialProjects} />

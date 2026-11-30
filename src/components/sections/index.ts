@@ -10,3 +10,4 @@ export * from "./projects-preview";
 export * from "./reviews";
 export * from "./faqs";
 export * from "./contact";
+export * from "./github-activity";
