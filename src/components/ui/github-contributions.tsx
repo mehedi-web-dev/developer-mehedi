@@ -24,7 +24,6 @@ export function GitHubContributions() {
   const [totalLastYear, setTotalLastYear] = React.useState<number>(352);
   const [loading, setLoading] = React.useState<boolean>(true);
   const [hoveredDay, setHoveredDay] = React.useState<ContributionDay | null>(null);
-  const scrollContainerRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     let isMounted = true;
@@ -78,20 +77,6 @@ export function GitHubContributions() {
       isMounted = false;
     };
   }, []);
-
-  // On mobile/smaller screens, automatically scroll to the end so recent commits are visible
-  React.useEffect(() => {
-    if (!loading && data.length > 0 && scrollContainerRef.current) {
-      const container = scrollContainerRef.current;
-      // Smoothly scroll to the latest contributions (far right)
-      setTimeout(() => {
-        container.scrollTo({
-          left: container.scrollWidth,
-          behavior: "smooth",
-        });
-      }, 300);
-    }
-  }, [loading, data]);
 
   // Split contributions into 52/53 columns of 7 days
   const weeks = React.useMemo(() => {
@@ -205,50 +190,47 @@ export function GitHubContributions() {
         </div>
       </div>
 
-      {/* Mobile Swipe Hint */}
-      <div className="sm:hidden flex items-center justify-between text-[10px] font-mono text-zinc-400 dark:text-zinc-500 pt-3 px-1">
-        <span>52-Week Activity Grid</span>
-        <span>Swipe left to view earlier months →</span>
-      </div>
-
-      {/* Main Heatmap Calendar (Horizontal scroll with touch momentum) */}
-      <div
-        ref={scrollContainerRef}
-        className="py-4 sm:py-6 overflow-x-auto scrollbar-thin scrollbar-thumb-zinc-400 dark:scrollbar-thumb-zinc-700"
-        style={{ WebkitOverflowScrolling: "touch" }}
-      >
-        <div className="min-w-[680px] sm:min-w-[700px] flex flex-col gap-1.5">
-          {/* Months Header Labels */}
-          <div className="flex text-[11px] font-mono text-zinc-400 dark:text-zinc-500 pl-8 mb-1 relative h-4 select-none">
-            {monthLabels.map((m, idx) => (
-              <span
-                key={idx}
-                className="absolute transform -translate-x-1"
-                style={{ left: `${32 + m.index * 13}px` }}
-              >
-                {m.name}
-              </span>
-            ))}
+      {/* Main Heatmap Calendar (100% Fluid & Auto-Fitting on Mobile and Desktop) */}
+      <div className="py-4 sm:py-6 w-full">
+        <div className="w-full flex flex-col gap-1.5">
+          {/* Months Header Labels: Dynamic Percentage Positioning */}
+          <div className="relative h-4 mb-1 pl-6 sm:pl-9 text-[9px] sm:text-[11px] font-mono text-zinc-400 dark:text-zinc-500 select-none overflow-hidden">
+            <div className="relative w-full h-full">
+              {monthLabels.map((m, idx) => (
+                <span
+                  key={idx}
+                  className="absolute transform -translate-x-1/2 whitespace-nowrap"
+                  style={{
+                    left: `${(m.index / Math.max(1, weeks.length)) * 100}%`,
+                  }}
+                >
+                  {m.name}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Grid: 7 Rows (Days) x 52 Columns (Weeks) */}
-          <div className="flex gap-1.5">
+          <div className="flex gap-1.5 sm:gap-2 items-center w-full">
             {/* Day of Week Labels */}
-            <div className="flex flex-col justify-between text-[9px] font-mono text-zinc-400 dark:text-zinc-500 h-[88px] pr-2 select-none">
+            <div className="flex flex-col justify-between text-[8px] sm:text-[9px] font-mono text-zinc-400 dark:text-zinc-500 h-[62px] xs:h-[72px] sm:h-[88px] pr-1 sm:pr-2 select-none shrink-0 py-0.5">
               <span>Mon</span>
               <span>Wed</span>
               <span>Fri</span>
             </div>
 
-            {/* Weeks Container */}
-            <div className="flex gap-[3px]">
+            {/* Weeks Container: Fluid Responsive Flexbox */}
+            <div className="flex-1 flex gap-[1.5px] sm:gap-[2.5px] md:gap-[3px] items-stretch w-full overflow-hidden">
               {loading && weeks.length === 0 ? (
-                <div className="w-full h-[88px] flex items-center justify-center text-xs text-zinc-500 font-mono">
+                <div className="w-full h-16 sm:h-[88px] flex items-center justify-center text-xs text-zinc-500 font-mono">
                   Loading GitHub contribution telemetry...
                 </div>
               ) : (
                 weeks.map((week, wIdx) => (
-                  <div key={wIdx} className="flex flex-col gap-[3px]">
+                  <div
+                    key={wIdx}
+                    className="flex-1 flex flex-col gap-[1.5px] sm:gap-[2.5px] md:gap-[3px]"
+                  >
                     {week.map((day, dIdx) => {
                       const isSelected = hoveredDay?.date === day.date;
                       return (
@@ -258,9 +240,9 @@ export function GitHubContributions() {
                           onTouchStart={() => setHoveredDay(day)}
                           onMouseEnter={() => setHoveredDay(day)}
                           onMouseLeave={() => setHoveredDay(null)}
-                          className={`w-[10px] h-[10px] rounded-[2.5px] border transition-all duration-150 cursor-pointer hover:scale-125 hover:z-20 ${
+                          className={`w-full aspect-square rounded-[1px] sm:rounded-[2px] border transition-all duration-150 cursor-pointer hover:scale-150 hover:z-20 ${
                             isSelected
-                              ? "scale-125 ring-2 ring-[#00f0ff] ring-offset-1 ring-offset-black z-20"
+                              ? "scale-150 ring-2 ring-[#00f0ff] ring-offset-1 ring-offset-black z-20"
                               : ""
                           } ${getLevelColor(day.level)}`}
                           title={`${day.count} contributions on ${day.date}`}
