@@ -8,48 +8,53 @@ export interface ExpectationsSectionProps {
 }
 
 export function ExpectationsSection({ hideDesktopSlot = false }: ExpectationsSectionProps = {}) {
-  const [openIndex, setOpenIndex] = React.useState<number>(-1);
+  const [openIndex, setOpenIndex] = React.useState<number>(0);
 
   const expectations = [
     {
-      title: "Professional Web Development & Design",
+      title: "Custom WordPress & Elementor Development",
+      badge: "Primary expertise",
       subtitle:
-        "Bespoke websites and e-commerce stores engineered to perform, convert, and impress across all desktop, tablet, and mobile displays.",
+        "Building professional, responsive WordPress websites with customized layouts and functionality.",
       items: [
-        "Unique, purposeful UI/UX designed for your brand",
-        "Conversion-focused architecture and clear call-to-actions",
-        "Lightning-fast load times and SEO-friendly code structure",
+        "Custom WordPress Website Development",
+        "Elementor Pro & Theme Builder",
+        "Crocoblock, JetEngine & Dynamic Content",
+        "Custom CSS, HTML & JavaScript",
       ],
     },
     {
-      title: "Transparent Pricing & Fixed Estimates",
+      title: "WooCommerce & E-commerce Solutions",
       subtitle:
-        "No unexpected invoices or hidden surprise fees. We agree on a comprehensive, fixed project scope and price before any work begins.",
+        "Developing and customizing online stores with user-friendly shopping experiences.",
       items: [
-        "All-inclusive fixed project fee",
-        "Itemized milestones and clear deliverables",
-        "No recurring hidden platform lock-in fees",
+        "WooCommerce Store Development",
+        "Product, Shop & Single Product Page Customization",
+        "Cart & Checkout Optimization",
+        "Dynamic Product Filtering and Store Functionality",
       ],
     },
     {
-      title: "Fast Turnaround Delivery Guarantee",
+      title: "WordPress Security & Malware Removal",
+      badge: "Specialized service",
       subtitle:
-        "Your new website or online store is guaranteed to go live within 7 to 10 business days once content and feedback are provided.",
+        "Investigating compromised WordPress websites and resolving security-related issues.",
       items: [
-        "Live deployment within 7-10 working days",
-        "Streamlined agile workflow with active updates",
-        "Immediate online presence ready for customers",
+        "Manual Malware Investigation",
+        "Malicious File & Backdoor Removal",
+        "WordPress Database Inspection",
+        "Website Recovery & Security Hardening",
       ],
     },
     {
-      title: "Ongoing Support & Proactive Maintenance",
+      title: "Frontend Development & Technical Troubleshooting",
       subtitle:
-        "Even after launch, I keep your web assets running in peak condition with continuous monitoring, backups, and security updates.",
+        "Creating modern interfaces and solving complex website functionality problems.",
       items: [
-        "WordPress core, theme, and plugin security updates",
-        "Daily automated off-site cloud backups and uptime checks",
-        "Speed monitoring and database optimization",
-        "Priority technical assistance for content and layout changes",
+        "HTML, CSS, JavaScript & TypeScript",
+        "React & Next.js Development",
+        "Tailwind CSS & Responsive UI",
+        "WordPress Bug Fixing, Migration & Performance Optimization",
       ],
     },
   ];
@@ -63,10 +68,10 @@ export function ExpectationsSection({ hideDesktopSlot = false }: ExpectationsSec
             Web Development &amp; Design
           </span>
           <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-zinc-900 dark:text-white tracking-tight leading-tight mb-4">
-            What can you expect from me?
+            Beyond Just Building Websites — Here&apos;s What I Bring to the Table.
           </h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-8">
-            My approach combines strategic insight with modern visual design to create web solutions that deliver measurable business growth.
+            From custom WordPress development to complex technical troubleshooting, I bring practical skills and attention to detail to every project.
           </p>
 
           <div className="border-t border-black/10 dark:border-white/10 mb-6 divide-y divide-black/10 dark:divide-white/10">
@@ -75,6 +80,7 @@ export function ExpectationsSection({ hideDesktopSlot = false }: ExpectationsSec
                 key={idx}
                 number={`0${idx + 1}.`}
                 title={item.title}
+                badge={item.badge}
                 subtitle={item.subtitle}
                 items={item.items}
                 isOpen={openIndex === idx}

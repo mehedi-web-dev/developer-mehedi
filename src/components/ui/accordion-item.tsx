@@ -7,6 +7,7 @@ import { Plus, Minus, Check } from "lucide-react";
 export interface AccordionItemProps {
   number: string;
   title: string;
+  badge?: string;
   subtitle?: string;
   items?: string[];
   isOpen: boolean;
@@ -16,6 +17,7 @@ export interface AccordionItemProps {
 export function AccordionItem({
   number,
   title,
+  badge,
   subtitle,
   items = [],
   isOpen,
@@ -32,9 +34,16 @@ export function AccordionItem({
           <span className="font-mono text-sm font-semibold text-[#0284c7] dark:text-[#00f0ff]">
             {number}
           </span>
-          <h3 className="text-lg sm:text-xl font-semibold text-zinc-900 dark:text-white group-hover:text-[#0284c7] dark:group-hover:text-[#00f0ff] transition-colors">
-            {title}
-          </h3>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <h3 className="text-lg sm:text-xl font-semibold text-zinc-900 dark:text-white group-hover:text-[#0284c7] dark:group-hover:text-[#00f0ff] transition-colors">
+              {title}
+            </h3>
+            {badge && (
+              <span className="text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#00f0ff]/10 text-[#0284c7] dark:text-[#00f0ff] border border-[#00f0ff]/20 shrink-0">
+                {badge}
+              </span>
+            )}
+          </div>
         </div>
         <div
           className={`w-8 h-8 rounded-full border border-black/15 dark:border-white/15 flex items-center justify-center transition-transform duration-300 shrink-0 ${
