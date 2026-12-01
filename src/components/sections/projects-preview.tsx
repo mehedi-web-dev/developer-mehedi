@@ -92,7 +92,7 @@ function StackingProjectCard({
                 </p>
               </div>
 
-              {/* Technologies Pills & Explicit View Details Button */}
+              {/* Technologies Pills & Case Study Link */}
               <div className="pt-6 border-t border-black/10 dark:border-white/10 space-y-4">
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.slice(0, 6).map((tech) => (
@@ -110,11 +110,7 @@ function StackingProjectCard({
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-2">
-                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00f0ff]/10 group-hover:bg-[#00f0ff] border border-[#00f0ff]/30 group-hover:border-[#00f0ff] text-[#0284c7] dark:text-[#00f0ff] group-hover:!text-black dark:group-hover:!text-black text-xs font-bold uppercase tracking-wider transition-all shadow-sm">
-                    <span className="group-hover:!text-black dark:group-hover:!text-black transition-colors">View Details</span>
-                    <ArrowUpRight className="w-4 h-4 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:!text-black dark:group-hover:!text-black" />
-                  </span>
+                <div className="flex items-center justify-end pt-2">
                   <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors">
                     Explore Case Study &rarr;
                   </span>
