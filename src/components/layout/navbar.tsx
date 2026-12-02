@@ -40,7 +40,6 @@ export function Navbar() {
     { label: "Services", href: "/#expectations" },
     { label: "About Me", href: "/#about" },
     { label: "Skills", href: "/#tech-stack" },
-    { label: "Experience", href: "/#education-experience" },
     { label: "Portfolio", href: "/#portfolio-preview" },
   ];
 
