@@ -153,22 +153,30 @@ export function ProjectsPreviewSection({ initialProjects }: ProjectsPreviewSecti
             Featured Projects ({displayProjects.length})
           </h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
-            These selected projects reflect my passion for combining strategy and creativity â€” delivering production-grade web applications, custom WordPress implementations, and e-commerce platforms.
+            These selected projects reflect my passion for combining strategy and creativity — delivering production-grade web applications, custom WordPress implementations, and e-commerce platforms.
           </p>
         </div>
-        <Link
-          href="/#contact"
-          onClick={(e) => {
-            if (typeof window !== "undefined" && window.location.pathname === "/") {
-              e.preventDefault();
-              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-              window.history.replaceState(null, "", "/#contact");
-            }
-          }}
-          className="px-7 py-3 rounded-full bg-[#00f0ff] hover:bg-[#38bdf8] text-black font-semibold text-xs uppercase tracking-wider transition-all self-start sm:self-auto shadow-lg shadow-[#00f0ff]/20 whitespace-nowrap"
-        >
-          Start a Project
-        </Link>
+        <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+          <Link
+            href="/portfolio"
+            className="px-6 py-3 rounded-full border border-black/15 dark:border-white/15 bg-white/60 dark:bg-white/5 hover:border-[#00f0ff] text-zinc-900 dark:text-white font-semibold text-xs uppercase tracking-wider transition-all whitespace-nowrap"
+          >
+            View All Projects
+          </Link>
+          <Link
+            href="/#contact"
+            onClick={(e) => {
+              if (typeof window !== "undefined" && window.location.pathname === "/") {
+                e.preventDefault();
+                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                window.history.replaceState(null, "", "/#contact");
+              }
+            }}
+            className="px-7 py-3 rounded-full bg-[#00f0ff] hover:bg-[#38bdf8] text-black font-semibold text-xs uppercase tracking-wider transition-all shadow-lg shadow-[#00f0ff]/20 whitespace-nowrap"
+          >
+            Start a Project
+          </Link>
+        </div>
       </div>
 
       {/* Sticky Stacking Cards Container: Renders ALL projects */}

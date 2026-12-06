@@ -96,8 +96,8 @@ export default async function ProjectDetailsPage({ params }: ProjectDetailsPageP
         {/* Back to Projects Navigation */}
         <div className="mb-8">
           <Link
-            href="/#portfolio-preview"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors group"
+            href="/portfolio"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1 text-[#00f0ff]" />
             <span>Back to Projects</span>
