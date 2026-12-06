@@ -126,9 +126,9 @@ function StackingProjectCard({
 
 export function ProjectsPreviewSection({ initialProjects }: ProjectsPreviewSectionProps = {}) {
   const projectsList =
-    initialProjects && initialProjects.length > 0
-      ? initialProjects
-      : FALLBACK_PROJECTS;
+    initialProjects !== undefined && initialProjects !== null
+      ? initialProjects.filter((p) => p.featured)
+      : FALLBACK_PROJECTS.filter((p) => p.featured);
 
   const displayProjects: ProjectCardData[] = projectsList.map((p) => ({
     id: p._id,
@@ -150,7 +150,7 @@ export function ProjectsPreviewSection({ initialProjects }: ProjectsPreviewSecti
             Selected Works
           </span>
           <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-zinc-900 dark:text-white tracking-tight mb-4">
-            Featured Projects ({displayProjects.length})
+            Featured Projects
           </h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
             These selected projects reflect my passion for combining strategy and creativity — delivering production-grade web applications, custom WordPress implementations, and e-commerce platforms.
@@ -179,17 +179,31 @@ export function ProjectsPreviewSection({ initialProjects }: ProjectsPreviewSecti
         </div>
       </div>
 
-      {/* Sticky Stacking Cards Container: Renders ALL projects */}
-      <div className="relative w-full">
-        {displayProjects.map((project, idx) => (
-          <StackingProjectCard
-            key={project.id}
-            project={project}
-            index={idx}
-            total={displayProjects.length}
-          />
-        ))}
-      </div>
+      {/* Sticky Stacking Cards Container */}
+      {displayProjects.length === 0 ? (
+        <div className="text-center py-16 rounded-3xl border border-black/10 dark:border-white/10 bg-white/60 dark:bg-[#141517]/60">
+          <p className="text-zinc-600 dark:text-zinc-400 text-sm mb-4">
+            No featured projects are currently highlighted.
+          </p>
+          <Link
+            href="/portfolio"
+            className="inline-flex items-center px-6 py-2.5 rounded-full bg-[#00f0ff] text-black text-xs font-semibold uppercase tracking-wider"
+          >
+            Browse All Projects
+          </Link>
+        </div>
+      ) : (
+        <div className="relative w-full">
+          {displayProjects.map((project, idx) => (
+            <StackingProjectCard
+              key={project.id}
+              project={project}
+              index={idx}
+              total={displayProjects.length}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

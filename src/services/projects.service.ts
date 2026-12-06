@@ -303,12 +303,12 @@ export async function getFeaturedProjects(): Promise<ProjectItem[]> {
     const res = await api.get<ProjectItem[]>("/api/projects/featured", {
       cache: "no-store",
     });
-    if (Array.isArray(res.data) && res.data.length > 0) {
+    if (Array.isArray(res.data)) {
       return res.data;
     }
-    return FALLBACK_PROJECTS;
+    return FALLBACK_PROJECTS.filter((p) => p.featured);
   } catch {
-    return FALLBACK_PROJECTS;
+    return FALLBACK_PROJECTS.filter((p) => p.featured);
   }
 }
 

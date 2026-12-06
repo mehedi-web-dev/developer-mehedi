@@ -9,7 +9,7 @@ import {
 import { TechStackMarqueeSection } from "@/components/sections/tech-stack-marquee";
 import {
   getSiteSettings,
-  getProjects,
+  getFeaturedProjects,
   getServices,
   getApprovedReviews,
   getActiveFAQs,
@@ -43,9 +43,7 @@ export default async function Home() {
   const [siteSettings, initialProjects, initialServicesData, initialReviews, initialFaqs] =
     await Promise.all([
       getSiteSettings().catch(() => null),
-      getProjects({ limit: 100 })
-        .then((r) => r.projects)
-        .catch(() => null),
+      getFeaturedProjects().catch(() => null),
       getServices({ limit: 100 }).catch(() => null),
       getApprovedReviews(10).catch(() => null),
       getActiveFAQs().catch(() => null),
