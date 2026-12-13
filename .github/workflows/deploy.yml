@@ -52,6 +52,7 @@ jobs:
           port: ${{ secrets.CPANEL_PORT || 99 }}
           script: |
             cd ~/portfolio-frontend
+            rm -rf .next/static
             tar -xzf deploy-frontend.tar.gz
             rm -f deploy-frontend.tar.gz
             chmod -R u+rwX,go+rX ~/portfolio-frontend
